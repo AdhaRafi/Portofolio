@@ -1,0 +1,297 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/*
+ * Studio Monochrome + Liquid-Glass Ember design system
+ * Matched to editorial split-screen portfolio reference (Dribbble #27433577)
+ */
+:root {
+  --bg-deep: #eceae4;
+  --bg-page: #f6f5f2;
+  --bg-section-alt: #f0eee8;
+  --bg-card: #ffffff;
+  --bg-raised: #eceae4;
+
+  --text-primary: #141416;
+  --text-secondary: #575552;
+  --text-muted: #6f6d68;
+  --text-main: var(--text-primary);
+
+  --border-hairline: rgba(20, 20, 22, 0.09);
+  --border-strong: rgba(20, 20, 22, 0.16);
+  --border-subtle: var(--border-hairline);
+
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-subtle: rgba(194, 65, 12, 0.09);
+  --accent-border: rgba(194, 65, 12, 0.26);
+  --accent-contrast: #ffffff;
+
+  --btn-primary-bg: #141416;
+  --btn-primary-hover: #2c2c30;
+  --btn-primary-text: #ffffff;
+
+  --positive: #16a34a;
+  --negative: #dc2626;
+
+  --shadow-sm: 0 1px 2px rgba(20, 20, 22, 0.05);
+  --shadow-float: 0 16px 40px rgba(20, 20, 22, 0.1);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+}
+
+[data-theme="dark"],
+.dark {
+  --bg-deep: #09090b;
+  --bg-page: #0c0c0e;
+  --bg-section-alt: #111114;
+  --bg-card: #16161a;
+  --bg-raised: #202026;
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #82828c;
+  --text-main: var(--text-primary);
+
+  --border-hairline: rgba(244, 244, 245, 0.09);
+  --border-strong: rgba(244, 244, 245, 0.17);
+  --border-subtle: var(--border-hairline);
+
+  --accent: #f97316;
+  --accent-hover: #fb923c;
+  --accent-subtle: rgba(249, 115, 22, 0.12);
+  --accent-border: rgba(249, 115, 22, 0.32);
+  --accent-contrast: #140a04;
+
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-text: #0c0c0e;
+
+  --positive: #4ade80;
+  --negative: #f87171;
+
+  --shadow-sm: none;
+  --shadow-float: 0 24px 56px rgba(0, 0, 0, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Disable native smooth scrolling while Lenis controls wheel/anchor interpolation */
+html.lenis-active {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans-face), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+.font-mono,
+code,
+pre {
+  font-family: var(--font-mono-face), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Smoked Liquid-Glass 3D Sphere Bubbles matching Dribbble #27433577 */
+.studio-orb {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 28%, rgba(24, 24, 30, 0.62) 64%, rgba(10, 10, 13, 0.86) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.1),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.58),
+    0 14px 30px rgba(0, 0, 0, 0.68);
+}
+
+.studio-orb:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.12) 30%, rgba(32, 32, 40, 0.68) 64%, rgba(12, 12, 16, 0.88) 100%);
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.14),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.52),
+    0 18px 34px rgba(0, 0, 0, 0.74);
+}
+
+.studio-orb-lg {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 30%, rgba(24, 24, 30, 0.64) 66%, rgba(9, 9, 12, 0.9) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.34),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.12),
+    inset 0 -12px 22px rgba(0, 0, 0, 0.64),
+    0 20px 42px rgba(0, 0, 0, 0.76);
+}
+
+.studio-orb-lg:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 32%, rgba(32, 32, 40, 0.7) 66%, rgba(12, 12, 16, 0.9) 100%);
+  box-shadow:
+    inset 0 2px 3.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.16),
+    inset 0 -12px 22px rgba(0, 0, 0, 0.58),
+    0 24px 48px rgba(0, 0, 0, 0.82);
+}
+
+/* Liquid-Glass Warm Amber -> Orange -> Crimson Active Pill matching Dribbble #27433577 */
+.ember-glass-bar {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 46%,
+      rgba(0, 0, 0, 0.08) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(248, 184, 38, 0.88) 0%,
+      rgba(239, 108, 22, 0.84) 46%,
+      rgba(214, 38, 38, 0.82) 100%
+    );
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 232, 200, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(255, 195, 145, 0.2),
+    0 12px 32px rgba(234, 88, 12, 0.32),
+    0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Smooth masked infinite ticker inside the active glass pill */
+.ticker-mask {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 78%, transparent 98%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 78%, transparent 98%);
+}
+
+@keyframes tickerGlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker-glide {
+  display: inline-flex;
+  width: max-content;
+  will-change: transform;
+  animation: tickerGlide 18s linear infinite;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-rise {
+  animation: riseIn 520ms var(--ease-out) both;
+}
+
+.enter-rise-d1 {
+  animation: riseIn 560ms var(--ease-out) 90ms both;
+}
+
+/* Silky GPU-only scroll reveal transitions (activated only after hydration) */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 720ms var(--ease-out),
+    transform 780ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+html.reveal-ready [data-reveal][data-delay="1"] {
+  transition-delay: 70ms;
+}
+
+html.reveal-ready [data-reveal][data-delay="2"] {
+  transition-delay: 140ms;
+}
+
+html.reveal-ready [data-reveal][data-delay="3"] {
+  transition-delay: 210ms;
+}
+
+html.reveal-ready [data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ticker-glide,
+  .enter-rise,
+  .enter-rise-d1 {
+    animation: none !important;
+  }
+
+  html.reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
