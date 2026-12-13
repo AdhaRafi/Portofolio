@@ -1,32 +1,45 @@
 'use client';
 
+import { TECH_STACK_ITEMS } from '@/data/skills';
+import { useLang } from '@/lib/i18n';
+
 const METRICS = [
   {
     value: '101',
     label: 'Bintang GitHub',
+    labelEn: 'GitHub stars',
     note: 'antigravity-mcp-starter-pack',
+    noteEn: 'antigravity-mcp-starter-pack',
   },
   {
     value: '9',
     label: 'Proyek unggulan',
+    labelEn: 'Featured projects',
     note: 'Web, 3D, mobile & open source',
+    noteEn: 'Web, 3D, mobile & open source',
   },
   {
-    value: 'Juara 1',
-    label: 'POCO Extreme League S3',
-    note: 'Regional Banyumas, 2024',
+    value: String(TECH_STACK_ITEMS.length),
+    label: 'Teknologi & alat',
+    labelEn: 'Tech & tools',
+    note: 'Laravel, Next.js, React & Figma',
+    noteEn: 'Laravel, Next.js, React & Figma',
   },
   {
     value: 'PPLG',
     label: 'SMK Telkom Purwokerto',
+    labelEn: 'SMK Telkom Purwokerto',
     note: 'Rekayasa perangkat lunak',
+    noteEn: 'Software engineering',
   },
 ];
 
 export default function StatsSection() {
+  const { lang, t } = useLang();
+
   return (
     <section
-      aria-label="Ringkasan capaian"
+      aria-label={t('Ringkasan capaian', 'Key highlights')}
       className="border-b border-[var(--border-hairline)] bg-[var(--bg-section-alt)] py-12"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
@@ -44,10 +57,10 @@ export default function StatsSection() {
                 {metric.value}
               </div>
               <p className="pt-1 text-[14px] font-medium text-[var(--text-primary)]">
-                {metric.label}
+                {lang === 'en' ? metric.labelEn : metric.label}
               </p>
               <p className="font-mono text-[12px] text-[var(--text-muted)]">
-                {metric.note}
+                {lang === 'en' ? metric.noteEn : metric.note}
               </p>
             </div>
           ))}

@@ -1,14 +1,17 @@
 'use client';
 
 import { SKILL_DOMAINS, TECH_STACK_ITEMS, type TechCategory } from '@/data/skills';
+import { useLang } from '@/lib/i18n';
 
-const TECH_GROUPS: Array<{ key: TechCategory; label: string }> = [
-  { key: 'antarmuka', label: 'Antarmuka & frontend' },
-  { key: 'backend', label: 'Backend & basis data' },
-  { key: 'desain', label: 'Desain & alur kerja' },
+const TECH_GROUPS: Array<{ key: TechCategory; label: string; labelEn: string }> = [
+  { key: 'antarmuka', label: 'Antarmuka & frontend', labelEn: 'Interface & frontend' },
+  { key: 'backend', label: 'Backend & basis data', labelEn: 'Backend & databases' },
+  { key: 'desain', label: 'Desain & alur kerja', labelEn: 'Design & workflow' },
 ];
 
 export default function SkillsSection() {
+  const { lang, t } = useLang();
+
   return (
     <section
       id="skills"
@@ -18,14 +21,16 @@ export default function SkillsSection() {
         {/* Section header */}
         <div data-reveal className="mb-12 max-w-2xl space-y-3">
           <p className="font-mono text-[12px] tabular-nums text-[var(--accent)]">
-            02 / Keahlian
+            {t('02 / Keahlian', '02 / Skills')}
           </p>
           <h2 className="text-[28px] sm:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
-            Keahlian dan perangkat kerja
+            {t('Keahlian dan perangkat kerja', 'Skills and toolkit')}
           </h2>
           <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
-            Bidang teknis dan teknologi yang saya gunakan sehari-hari dari tahap rancangan hingga
-            implementasi aplikasi web
+            {t(
+              'Bidang teknis dan teknologi yang saya gunakan sehari-hari dari tahap rancangan hingga implementasi aplikasi web',
+              'Core engineering domains and tools I use every day from interface prototyping through production deployment'
+            )}
           </p>
         </div>
 
@@ -46,10 +51,10 @@ export default function SkillsSection() {
 
                 <div className="sm:col-span-10 space-y-2">
                   <h3 className="text-[17px] font-medium leading-snug text-[var(--text-primary)]">
-                    {domain.title}
+                    {lang === 'en' ? domain.titleEn : domain.title}
                   </h3>
                   <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                    {domain.summary}
+                    {lang === 'en' ? domain.summaryEn : domain.summary}
                   </p>
                   <p className="pt-1 font-mono text-[12px] text-[var(--text-muted)]">
                     {domain.tools.join(' · ')}
@@ -64,10 +69,10 @@ export default function SkillsSection() {
             <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 space-y-6">
               <div className="flex items-baseline justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
                 <h3 className="text-[15px] font-medium text-[var(--text-primary)]">
-                  Daftar teknologi
+                  {t('Daftar teknologi', 'Tech stack')}
                 </h3>
                 <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)]">
-                  {TECH_STACK_ITEMS.length} alat
+                  {TECH_STACK_ITEMS.length} {t('alat', 'tools')}
                 </span>
               </div>
 
@@ -77,7 +82,7 @@ export default function SkillsSection() {
                   return (
                     <div key={group.key} className="space-y-3">
                       <p className="text-[13px] font-medium text-[var(--text-secondary)]">
-                        {group.label}
+                        {lang === 'en' ? group.labelEn : group.label}
                       </p>
                       <div className="grid grid-cols-2 gap-2">
                         {items.map((item) => (

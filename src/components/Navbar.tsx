@@ -1,27 +1,33 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Send } from 'lucide-react';
+import { LangToggle, useLang } from '@/lib/i18n';
 import ThemeToggle from './ThemeToggle';
+import { GithubIcon, InstagramIcon } from './SocialIcons';
 
 const NAV_LINKS = [
-  { name: 'Tentang', href: '#about', sectionId: 'about' },
-  { name: 'Keahlian', href: '#skills', sectionId: 'skills' },
-  { name: 'Proyek', href: '#portfolio', sectionId: 'portfolio' },
-  { name: 'Perjalanan', href: '#experience', sectionId: 'experience' },
-  { name: 'Layanan', href: '#services', sectionId: 'services' },
-  { name: 'Pencapaian', href: '#achievements', sectionId: 'achievements' },
-  { name: 'Testimoni', href: '#testimonials', sectionId: 'testimonials' },
-];
+  { num: '01', name: 'Tentang', nameEn: 'About', href: '#about', sectionId: 'about' },
+  { num: '02', name: 'Keahlian', nameEn: 'Skills', href: '#skills', sectionId: 'skills' },
+  { num: '03', name: 'Proyek', nameEn: 'Projects', href: '#portfolio', sectionId: 'portfolio' },
+  { num: '04', name: 'Perjalanan', nameEn: 'Journey', href: '#experience', sectionId: 'experience' },
+  { num: '05', name: 'Layanan', nameEn: 'Services', href: '#services', sectionId: 'services' },
+  { num: '06', name: 'Pencapaian', nameEn: 'Achievements', href: '#achievements', sectionId: 'achievements' },
+  { num: '07', name: 'Testimoni', nameEn: 'Testimonials', href: '#testimonials', sectionId: 'testimonials' },
+  { num: '08', name: 'Kontak', nameEn: 'Contact', href: '#contact', sectionId: 'contact' },
+] as const;
 
 export default function Navbar() {
+  const { lang, t } = useLang();
   const [visible, setVisible] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>('');
+  const [expanded, setExpanded] = useState(false);
+  const [activeId, setActiveId] = useState<string>('about');
+  const [progress, setProgress] = useState(0);
+  const capsuleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const sectionIds = [...NAV_LINKS.map((l) => l.sectionId), 'contact'];
+    const sectionIds = NAV_LINKS.map((l) => l.sectionId);
 
     const onScroll = () => {
       const aboutEl = document.getElementById('about');
@@ -30,14 +36,20 @@ export default function Navbar() {
         : window.innerHeight * 0.65;
       const shouldShow = window.scrollY >= revealThreshold;
       setVisible(shouldShow);
+
       if (!shouldShow) {
-        setMobileMenuOpen(false);
-        setActiveId('');
+        setExpanded(false);
         return;
       }
 
-      const probeY = window.innerHeight * 0.32;
-      let current = '';
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      setProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+
+      const probeY = window.innerHeight * 0.34;
+      let current = 'about';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
@@ -59,119 +71,273 @@ export default function Navbar() {
     };
   }, []);
 
+  // Close expanded capsule on Escape or clicking outside
+  useEffect(() => {
+    if (!expanded) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setExpanded(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!capsuleRef.current?.contains(event.target as Node)) {
+        setExpanded(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [expanded]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = capsuleRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
+  const activeLink =
+    NAV_LINKS.find((l) => l.sectionId === activeId) ?? NAV_LINKS[0];
+
   return (
     <header
       aria-hidden={!visible}
-      className={`fixed top-0 right-0 left-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-page)] transition-[transform,opacity] duration-300 ease-[var(--ease-out)] ${
+      className={`fixed top-4 right-0 left-0 z-40 flex justify-center px-4 pointer-events-none transition-[transform,opacity] duration-300 ease-[var(--ease-out)] ${
         visible
-          ? 'translate-y-0 opacity-100 pointer-events-auto'
-          : '-translate-y-full opacity-0 pointer-events-none'
+          ? 'translate-y-0 scale-100 opacity-100'
+          : '-translate-y-4 scale-[0.97] opacity-0'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6 lg:px-8">
-        <Link
-          href="#home"
-          tabIndex={visible ? 0 : -1}
-          className="inline-flex shrink-0 items-center gap-2 rounded-[6px] text-[var(--text-primary)] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-page)]"
-        >
-          <img
-            src="/assets/images/tree-logo.png"
-            alt=""
-            aria-hidden="true"
-            width={20}
-            height={20}
-            className="h-5 w-5 object-contain dark:invert"
-          />
-          <span className="text-[17px] font-semibold leading-none tracking-[-0.02em]">
-            RafiKuy
-          </span>
-        </Link>
-
-        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeId === link.sectionId;
-            return (
-              <Link
-                key={link.sectionId}
-                href={link.href}
-                tabIndex={visible ? 0 : -1}
-                onClick={() => setActiveId(link.sectionId)}
-                className={`rounded-[8px] px-3 py-2 text-[14px] leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
-                  isActive
-                    ? 'bg-[var(--bg-raised)] font-medium text-[var(--text-primary)]'
-                    : 'font-normal text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
+      <div
+        ref={capsuleRef}
+        onPointerMove={handlePointerMove}
+        className={`nav-capsule overflow-hidden w-full max-w-[540px] transition-[border-radius,box-shadow] duration-300 ease-[var(--ease-out)] ${
+          visible ? 'pointer-events-auto' : 'pointer-events-none'
+        } ${expanded ? 'rounded-[26px]' : 'rounded-[36px]'}`}
+      >
+        {/* Top Compact Capsule Row */}
+        <div className="relative z-10 flex h-[60px] items-center justify-between gap-2 px-3 sm:px-4">
+          {/* Left: Minimal Brand Mark (no face avatar) + ADHA RAFI */}
           <Link
-            href="#contact"
+            href="#home"
             tabIndex={visible ? 0 : -1}
-            className="hidden sm:inline-flex h-9 items-center justify-center rounded-[8px] bg-[var(--btn-primary-bg)] px-4 text-[14px] font-medium text-[var(--btn-primary-text)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-[var(--btn-primary-hover)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-page)]"
+            onClick={() => setExpanded(false)}
+            className="group inline-flex min-w-0 items-center gap-2 rounded-full py-1 pl-1.5 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            Kontak
+            <img
+              src="/assets/images/tree-logo.png"
+              alt=""
+              aria-hidden="true"
+              width={18}
+              height={18}
+              className="h-[18px] w-[18px] shrink-0 object-contain dark:invert transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-110"
+            />
+            <span className="truncate text-[13px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)] transition-[letter-spacing,color] duration-300 ease-[var(--ease-out)] group-hover:tracking-[0.13em] group-hover:text-[var(--accent)]">
+              <span className="hidden sm:inline">Adha Rafi</span>
+              <span className="sm:hidden">RafiKuy</span>
+            </span>
           </Link>
 
-          <ThemeToggle tabIndex={visible ? 0 : -1} />
-
+          {/* Center: Clean Active Section Pill (no decorative dot) */}
           <button
             type="button"
             tabIndex={visible ? 0 : -1}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            aria-expanded={mobileMenuOpen}
-            className="inline-flex lg:hidden h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-[background-color,border-color,color] duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            aria-label={t(
+              `Bagian aktif: ${activeLink.name}. Klik untuk membuka daftar menu`,
+              `Active section: ${activeLink.nameEn}. Click to toggle menu`
             )}
+            className="hidden sm:inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-raised)]/70 px-3 text-[11px] font-mono text-[var(--text-secondary)] transition-[border-color,color,background-color] duration-200 hover:border-[var(--accent-border)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          >
+            <span className="tabular-nums text-[var(--accent)]">
+              {activeLink.num}
+            </span>
+            <span className="font-sans text-[12px] font-medium text-[var(--text-primary)]">
+              {lang === 'en' ? activeLink.nameEn : activeLink.name}
+            </span>
           </button>
-        </div>
-      </div>
 
-      {mobileMenuOpen && visible && (
-        <nav
-          aria-label="Navigasi seluler"
-          className="lg:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-page)] px-6 py-4"
-        >
-          <div className="grid grid-cols-2 gap-2">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeId === link.sectionId;
-              return (
-                <Link
-                  key={link.sectionId}
-                  href={link.href}
-                  onClick={() => {
-                    setActiveId(link.sectionId);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`flex h-10 items-center rounded-[8px] px-3 text-[14px] transition-colors duration-150 ${
-                    isActive
-                      ? 'bg-[var(--bg-raised)] font-medium text-[var(--text-primary)]'
-                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+          {/* Right: Clean Circular Controls (Lang, Contact, Theme, Morphing Menu) */}
+          <div className="flex shrink-0 items-center gap-1">
+            <LangToggle
+              tabIndex={visible ? 0 : -1}
+              className="!h-9 !w-9 !px-0 !border-transparent !bg-transparent hover:!bg-[var(--accent-subtle)] hover:!text-[var(--accent)]"
+            />
+
             <Link
               href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex h-10 items-center justify-center rounded-[8px] bg-[var(--btn-primary-bg)] px-3 text-[14px] font-medium text-[var(--btn-primary-text)]"
+              tabIndex={visible ? 0 : -1}
+              onClick={() => setExpanded(false)}
+              aria-label={t('Lompat ke bagian Kontak', 'Jump to Contact')}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-secondary)] transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
-              Kontak
+              <Send className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
             </Link>
+
+            <ThemeToggle
+              tabIndex={visible ? 0 : -1}
+              className="!h-9 !w-9 !rounded-full !border-transparent !bg-transparent hover:!bg-[var(--accent-subtle)] hover:!text-[var(--accent)]"
+            />
+
+            <button
+              type="button"
+              tabIndex={visible ? 0 : -1}
+              onClick={() => setExpanded((prev) => !prev)}
+              aria-label={
+                expanded
+                  ? t('Tutup menu navigasi', 'Close navigation menu')
+                  : t('Buka menu navigasi', 'Open navigation menu')
+              }
+              aria-expanded={expanded}
+              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                expanded
+                  ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                  : 'text-[var(--text-primary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)]'
+              }`}
+            >
+              <span className="relative flex h-3.5 w-4 flex-col items-center justify-center">
+                <span
+                  className={`absolute h-[1.75px] w-4 rounded-full bg-current transition-transform duration-300 ease-[var(--ease-out)] ${
+                    expanded ? 'rotate-45' : '-translate-y-[4px]'
+                  }`}
+                />
+                <span
+                  className={`absolute h-[1.75px] w-4 rounded-full bg-current transition-[opacity,transform] duration-200 ${
+                    expanded ? 'scale-x-0 opacity-0' : 'opacity-100'
+                  }`}
+                />
+                <span
+                  className={`absolute h-[1.75px] w-4 rounded-full bg-current transition-transform duration-300 ease-[var(--ease-out)] ${
+                    expanded ? '-rotate-45' : 'translate-y-[4px]'
+                  }`}
+                />
+              </span>
+            </button>
           </div>
-        </nav>
-      )}
+        </div>
+
+        {/* Morphing Collapsible Menu Inside the Same Floating Capsule */}
+        <div
+          aria-hidden={!expanded}
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-out)] ${
+            expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
+        >
+          <div className="overflow-hidden">
+            <nav
+              aria-label="Navigasi utama"
+              className="relative z-10 border-t border-[var(--border-hairline)] px-3 pt-3 pb-3.5 sm:px-4"
+            >
+              <ul className="grid grid-cols-2 gap-1.5">
+                {NAV_LINKS.map((link, idx) => {
+                  const isActive = activeId === link.sectionId;
+                  return (
+                    <li
+                      key={link.sectionId}
+                      style={{
+                        transitionDelay: expanded ? `${idx * 24}ms` : '0ms',
+                      }}
+                      className={`transition-[transform,opacity] duration-300 ease-[var(--ease-out)] ${
+                        expanded
+                          ? 'translate-y-0 opacity-100'
+                          : '-translate-y-1.5 opacity-0'
+                      }`}
+                    >
+                      <Link
+                        href={link.href}
+                        tabIndex={expanded && visible ? 0 : -1}
+                        onClick={() => {
+                          setActiveId(link.sectionId);
+                          setExpanded(false);
+                        }}
+                        className={`group flex h-10 items-center justify-between rounded-[12px] px-3 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                          isActive
+                            ? 'bg-[var(--accent-subtle)] text-[var(--accent)]'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-raised)]/80 hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`font-mono text-[11px] tabular-nums ${
+                              isActive
+                                ? 'text-[var(--accent)]'
+                                : 'text-[var(--text-muted)]'
+                            }`}
+                          >
+                            {link.num}
+                          </span>
+                          <span
+                            className={`truncate text-[14px] ${
+                              isActive ? 'font-medium' : 'font-normal'
+                            }`}
+                          >
+                            {lang === 'en' ? link.nameEn : link.name}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          className={`h-3.5 w-3.5 shrink-0 transition-[transform,opacity] duration-200 ${
+                            isActive
+                              ? 'opacity-100 text-[var(--accent)]'
+                              : 'opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-70'
+                          }`}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* Compact Capsule Status & Social Strip */}
+              <div className="mt-3 flex items-center justify-between border-t border-[var(--border-hairline)] pt-2.5 px-1">
+                <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                  {t('Tersedia · Purwokerto', 'Available · Purwokerto')}
+                </span>
+
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href="https://github.com/AdhaRafi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={expanded && visible ? 0 : -1}
+                    aria-label="GitHub Adha Rafi"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)]"
+                  >
+                    <GithubIcon className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/rafiiwow_"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={expanded && visible ? 0 : -1}
+                    aria-label="Instagram Adha Rafi"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)]"
+                  >
+                    <InstagramIcon className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+
+        {/* Ultra-Subtle Bottom Scroll Progress Hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1.5px] bg-transparent"
+        >
+          <div
+            style={{ transform: `scaleX(${progress})` }}
+            className="h-full origin-left bg-[var(--accent)]/75 transition-transform duration-150 ease-out"
+          />
+        </div>
+      </div>
     </header>
   );
 }

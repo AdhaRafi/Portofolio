@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { Expand, X } from 'lucide-react';
 import { DEFAULT_PORTFOLIO_ACHIEVEMENTS, type Achievement } from '@/data/achievements';
+import { useLang } from '@/lib/i18n';
 
 export default function AchievementsSection() {
+  const { lang, t } = useLang();
   const [lightboxItem, setLightboxItem] = useState<Achievement | null>(null);
 
   useEffect(() => {
@@ -27,38 +29,41 @@ export default function AchievementsSection() {
         {/* Header */}
         <div data-reveal className="mb-12 max-w-2xl space-y-3">
           <p className="font-mono text-[12px] tabular-nums text-[var(--accent)]">
-            06 / Pencapaian
+            {t('06 / Pencapaian', '06 / Achievements')}
           </p>
           <h2 className="text-[28px] sm:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
-            Pencapaian dan penghargaan
+            {t('Pencapaian dan penghargaan', 'Achievements and recognition')}
           </h2>
           <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
-            Rekam jejak kompetisi esports, pameran karya kejuruan, dan pembelajaran teknis mandiri
+            {t(
+              'Rekam jejak kontribusi open source, pameran karya kejuruan, dan pembelajaran teknis mandiri',
+              'Track record of open-source contributions, vocational showcases, and self-directed technical learning'
+            )}
           </p>
         </div>
 
-        {/* Asymmetric showcase: real championship photo left, structured catalog right */}
+        {/* Asymmetric showcase: featured open-source banner left, structured catalog right */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Featured visual achievement (POCO Extreme League S3 with real photo) */}
+          {/* Featured visual achievement */}
           {featured && (
             <article data-reveal data-delay="1" className="lg:col-span-6 surface-card flex flex-col overflow-hidden">
               {featured.image && (
                 <button
                   type="button"
                   onClick={() => setLightboxItem(featured)}
-                  aria-label={`Perbesar foto ${featured.title}`}
+                  aria-label={t(`Perbesar foto ${featured.title}`, `Expand photo ${featured.titleEn}`)}
                   className="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-deep)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
                 >
                   <img
                     src={featured.image}
-                    alt={featured.title}
-                    width={4080}
-                    height={1836}
+                    alt={lang === 'en' ? featured.titleEn : featured.title}
+                    width={1280}
+                    height={720}
                     className="h-full w-full object-cover transition-opacity duration-150 group-hover:opacity-90"
                   />
                   <span className="absolute right-3 bottom-3 inline-flex h-8 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-page)]/90 px-3 text-[12px] font-medium text-[var(--text-primary)] backdrop-blur-sm">
                     <Expand className="h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.5} aria-hidden="true" />
-                    <span>Perbesar foto</span>
+                    <span>{t('Perbesar foto', 'Expand photo')}</span>
                   </span>
                 </button>
               )}
@@ -67,7 +72,7 @@ export default function AchievementsSection() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-4 font-mono text-[12px]">
                     <span className="text-[var(--accent)]">
-                      01 · {featured.badgeText}
+                      01 · {lang === 'en' ? featured.badgeTextEn : featured.badgeText}
                     </span>
                     <span className="tabular-nums text-[var(--text-muted)]">
                       {featured.year}
@@ -75,20 +80,20 @@ export default function AchievementsSection() {
                   </div>
 
                   <h3 className="text-[20px] font-medium leading-snug text-[var(--text-primary)]">
-                    {featured.title}
+                    {lang === 'en' ? featured.titleEn : featured.title}
                   </h3>
 
                   <p className="font-mono text-[12px] text-[var(--text-muted)]">
-                    {featured.subtitle}
+                    {lang === 'en' ? featured.subtitleEn : featured.subtitle}
                   </p>
 
                   <p className="text-[14px] leading-[1.65] text-[var(--text-secondary)]">
-                    {featured.desc}
+                    {lang === 'en' ? featured.descEn : featured.desc}
                   </p>
                 </div>
 
                 <p className="mt-6 border-t border-[var(--border-hairline)] pt-4 font-mono text-[12px] text-[var(--text-muted)]">
-                  {featured.tags.join(' · ')}
+                  {(lang === 'en' ? featured.tagsEn : featured.tags).join(' · ')}
                 </p>
               </div>
             </article>
@@ -100,25 +105,25 @@ export default function AchievementsSection() {
               <article key={ach.id} className="p-6 space-y-2">
                 <div className="flex items-center justify-between gap-4 font-mono text-[12px] text-[var(--text-muted)]">
                   <span className="tabular-nums">
-                    {String(index + 2).padStart(2, '0')} · {ach.badgeText}
+                    {String(index + 2).padStart(2, '0')} · {lang === 'en' ? ach.badgeTextEn : ach.badgeText}
                   </span>
                   <span className="tabular-nums">{ach.year}</span>
                 </div>
 
                 <h3 className="text-[17px] font-medium leading-snug text-[var(--text-primary)]">
-                  {ach.title}
+                  {lang === 'en' ? ach.titleEn : ach.title}
                 </h3>
 
                 <p className="font-mono text-[12px] text-[var(--text-muted)]">
-                  {ach.subtitle}
+                  {lang === 'en' ? ach.subtitleEn : ach.subtitle}
                 </p>
 
                 <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                  {ach.desc}
+                  {lang === 'en' ? ach.descEn : ach.desc}
                 </p>
 
                 <p className="pt-1 font-mono text-[12px] text-[var(--text-muted)]">
-                  {ach.tags.join(' · ')}
+                  {(lang === 'en' ? ach.tagsEn : ach.tags).join(' · ')}
                 </p>
               </article>
             ))}
@@ -131,7 +136,7 @@ export default function AchievementsSection() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={lightboxItem.title}
+          aria-label={lang === 'en' ? lightboxItem.titleEn : lightboxItem.title}
           onClick={() => setLightboxItem(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
         >
@@ -141,12 +146,12 @@ export default function AchievementsSection() {
           >
             <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] px-5 py-3">
               <span className="truncate font-mono text-[12px] tabular-nums text-[var(--text-secondary)]">
-                {lightboxItem.year} · {lightboxItem.title}
+                {lightboxItem.year} · {lang === 'en' ? lightboxItem.titleEn : lightboxItem.title}
               </span>
               <button
                 type="button"
                 onClick={() => setLightboxItem(null)}
-                aria-label="Tutup pratinjau foto"
+                aria-label={t('Tutup pratinjau foto', 'Close photo preview')}
                 className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-raised)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -155,16 +160,16 @@ export default function AchievementsSection() {
             <div className="bg-[var(--bg-deep)] p-4">
               <img
                 src={lightboxItem.image}
-                alt={lightboxItem.title}
+                alt={lang === 'en' ? lightboxItem.titleEn : lightboxItem.title}
                 className="mx-auto max-h-[64vh] w-auto rounded-[8px] object-contain"
               />
             </div>
             <div className="space-y-1 px-5 py-4">
               <p className="font-mono text-[12px] text-[var(--text-muted)]">
-                {lightboxItem.subtitle}
+                {lang === 'en' ? lightboxItem.subtitleEn : lightboxItem.subtitle}
               </p>
               <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                {lightboxItem.desc}
+                {lang === 'en' ? lightboxItem.descEn : lightboxItem.desc}
               </p>
             </div>
           </div>

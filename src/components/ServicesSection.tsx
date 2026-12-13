@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Code, Database, Layout, Wrench } from 'lucide-react';
 import { SERVICES_DATA, type Service } from '@/data/services';
+import { useLang } from '@/lib/i18n';
 
 function ServiceIcon({ name }: { name: Service['iconName'] }) {
   switch (name) {
@@ -18,6 +19,8 @@ function ServiceIcon({ name }: { name: Service['iconName'] }) {
 }
 
 export default function ServicesSection() {
+  const { lang, t } = useLang();
+
   return (
     <section
       id="services"
@@ -28,21 +31,23 @@ export default function ServicesSection() {
           {/* Left intro column */}
           <div data-reveal className="lg:col-span-4 space-y-4">
             <p className="font-mono text-[12px] tabular-nums text-[var(--accent)]">
-              05 / Layanan
+              {t('05 / Layanan', '05 / Services')}
             </p>
             <h2 className="text-[28px] sm:text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
-              Layanan yang saya kerjakan
+              {t('Layanan yang saya kerjakan', 'Services I offer')}
             </h2>
             <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
-              Tersedia untuk proyek website personal, sistem informasi organisasi, hingga
-              perancangan antarmuka dan prototipe Figma.
+              {t(
+                'Tersedia untuk proyek website personal, sistem informasi organisasi, hingga perancangan antarmuka dan prototipe Figma.',
+                'Available for personal websites, organization web systems, fullstack apps, and interactive Figma UI/UX design.'
+              )}
             </p>
             <div className="pt-2">
               <Link
                 href="#contact"
                 className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
               >
-                <span>Diskusikan kebutuhan proyek</span>
+                <span>{t('Diskusikan kebutuhan proyek', 'Discuss your project')}</span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
@@ -65,15 +70,15 @@ export default function ServicesSection() {
 
                   <div className="space-y-1.5">
                     <h3 className="text-[17px] font-medium leading-snug text-[var(--text-primary)]">
-                      {service.title}
+                      {lang === 'en' ? service.titleEn : service.title}
                     </h3>
                     <p className="font-mono text-[12px] text-[var(--text-muted)]">
-                      {service.scope}
+                      {lang === 'en' ? service.scopeEn : service.scope}
                     </p>
                   </div>
 
                   <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                    {service.desc}
+                    {lang === 'en' ? service.descEn : service.desc}
                   </p>
                 </div>
 
@@ -82,7 +87,7 @@ export default function ServicesSection() {
                     href="#contact"
                     className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
                   >
-                    <span>Ajukan pertanyaan</span>
+                    <span>{t('Ajukan pertanyaan', 'Ask a question')}</span>
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>

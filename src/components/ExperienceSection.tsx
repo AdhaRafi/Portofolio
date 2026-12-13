@@ -2,8 +2,11 @@
 
 import { Briefcase, GraduationCap } from 'lucide-react';
 import { EDUCATION_DATA, EXPERIENCE_DATA } from '@/data/experience';
+import { useLang } from '@/lib/i18n';
 
 export default function ExperienceSection() {
+  const { lang, t } = useLang();
+
   return (
     <section
       id="experience"
@@ -13,14 +16,16 @@ export default function ExperienceSection() {
         {/* Header */}
         <div data-reveal className="mb-12 max-w-2xl space-y-3">
           <p className="font-mono text-[12px] tabular-nums text-[var(--accent)]">
-            04 / Perjalanan
+            {t('04 / Perjalanan', '04 / Journey')}
           </p>
           <h2 className="text-[28px] sm:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
-            Pendidikan dan pengalaman
+            {t('Pendidikan dan pengalaman', 'Education and experience')}
           </h2>
           <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
-            Latar belakang akademik serta perjalanan eksplorasi rekayasa perangkat lunak dan
-            kepemimpinan tim
+            {t(
+              'Latar belakang akademik serta perjalanan eksplorasi rekayasa perangkat lunak dan perancangan antarmuka',
+              'Academic background alongside hands-on software engineering and interface design milestones'
+            )}
           </p>
         </div>
 
@@ -35,7 +40,7 @@ export default function ExperienceSection() {
                 aria-hidden="true"
               />
               <h3 className="text-[16px] font-medium text-[var(--text-primary)]">
-                Pendidikan
+                {t('Pendidikan', 'Education')}
               </h3>
             </div>
 
@@ -43,30 +48,25 @@ export default function ExperienceSection() {
               {EDUCATION_DATA.map((item, idx) => (
                 <li
                   key={`${item.year}-${item.org}`}
-                  className="grid grid-cols-1 gap-2 py-5 first:pt-0 sm:grid-cols-12 sm:gap-4"
+                  className="py-6 first:pt-2 last:pb-0 space-y-2"
                 >
-                  <div className="sm:col-span-4">
-                    <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)]">
-                      {item.year}
+                  <div className="flex items-center justify-between gap-4 font-mono text-[12px] tabular-nums">
+                    <span className={idx === 0 ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'}>
+                      {lang === 'en' ? item.yearEn : item.year}
+                    </span>
+                    <span className="text-[var(--text-muted)]">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <div className="sm:col-span-8 space-y-1.5">
-                    <h4 className="text-[15px] font-medium text-[var(--text-primary)]">
-                      {item.org}
-                    </h4>
-                    <p
-                      className={`text-[13px] ${
-                        idx === 0
-                          ? 'font-medium text-[var(--accent)]'
-                          : 'text-[var(--text-secondary)]'
-                      }`}
-                    >
-                      {item.title}
-                    </p>
-                    <p className="pt-1 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                      {item.desc}
-                    </p>
-                  </div>
+                  <h4 className="text-[16px] font-medium leading-snug text-[var(--text-primary)]">
+                    {lang === 'en' ? item.titleEn : item.title}
+                  </h4>
+                  <p className="font-mono text-[12px] text-[var(--text-muted)]">
+                    {lang === 'en' ? item.orgEn : item.org}
+                  </p>
+                  <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                    {lang === 'en' ? item.descEn : item.desc}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -81,7 +81,7 @@ export default function ExperienceSection() {
                 aria-hidden="true"
               />
               <h3 className="text-[16px] font-medium text-[var(--text-primary)]">
-                Pengalaman dan aktivitas
+                {t('Pengalaman', 'Experience')}
               </h3>
             </div>
 
@@ -89,30 +89,25 @@ export default function ExperienceSection() {
               {EXPERIENCE_DATA.map((item, idx) => (
                 <li
                   key={`${item.year}-${item.title}`}
-                  className="grid grid-cols-1 gap-2 py-5 first:pt-0 sm:grid-cols-12 sm:gap-4"
+                  className="py-6 first:pt-2 last:pb-0 space-y-2"
                 >
-                  <div className="sm:col-span-4">
-                    <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)]">
-                      {item.year}
+                  <div className="flex items-center justify-between gap-4 font-mono text-[12px] tabular-nums">
+                    <span className={idx === 0 ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'}>
+                      {lang === 'en' ? item.yearEn : item.year}
+                    </span>
+                    <span className="text-[var(--text-muted)]">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <div className="sm:col-span-8 space-y-1.5">
-                    <h4 className="text-[15px] font-medium text-[var(--text-primary)]">
-                      {item.title}
-                    </h4>
-                    <p
-                      className={`text-[13px] ${
-                        idx === 0
-                          ? 'font-medium text-[var(--accent)]'
-                          : 'text-[var(--text-secondary)]'
-                      }`}
-                    >
-                      {item.org}
-                    </p>
-                    <p className="pt-1 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                      {item.desc}
-                    </p>
-                  </div>
+                  <h4 className="text-[16px] font-medium leading-snug text-[var(--text-primary)]">
+                    {lang === 'en' ? item.titleEn : item.title}
+                  </h4>
+                  <p className="font-mono text-[12px] text-[var(--text-muted)]">
+                    {lang === 'en' ? item.orgEn : item.org}
+                  </p>
+                  <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                    {lang === 'en' ? item.descEn : item.desc}
+                  </p>
                 </li>
               ))}
             </ol>

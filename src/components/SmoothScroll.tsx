@@ -39,7 +39,7 @@ export default function SmoothScroll() {
 
       event.preventDefault();
       lenis.scrollTo(dest, {
-        offset: href === '#home' ? 0 : -64,
+        offset: href === '#home' ? 0 : -88,
         duration: 1.1,
       });
       if (window.location.hash !== href) {

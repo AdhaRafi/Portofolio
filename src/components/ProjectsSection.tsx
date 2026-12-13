@@ -3,18 +3,21 @@
 import { useState } from 'react';
 import { DEFAULT_PORTFOLIO_PROJECTS, type ProjectCategory } from '@/data/projects';
 import { ProjectCard } from '@/components/ui/project-card';
+import { HoverPill } from '@/components/ui/hover-pill';
+import { useLang } from '@/lib/i18n';
 
 type FilterKey = 'all' | ProjectCategory;
 
-const FILTERS: Array<{ key: FilterKey; label: string }> = [
-  { key: 'all', label: 'Semua' },
-  { key: 'web', label: 'Web Fullstack' },
-  { key: '3d', label: '3D & Game' },
-  { key: 'mobile', label: 'Mobile & AI' },
-  { key: 'tools', label: 'Open Source' },
+const FILTERS: Array<{ key: FilterKey; label: string; labelEn: string }> = [
+  { key: 'all', label: 'Semua', labelEn: 'All' },
+  { key: 'web', label: 'Web Fullstack', labelEn: 'Fullstack Web' },
+  { key: '3d', label: '3D & Game', labelEn: '3D & Game' },
+  { key: 'mobile', label: 'Mobile & AI', labelEn: 'Mobile & AI' },
+  { key: 'tools', label: 'Open Source', labelEn: 'Open Source' },
 ];
 
 export default function ProjectsSection() {
+  const { lang, t } = useLang();
   const [filter, setFilter] = useState<FilterKey>('all');
 
   const visibleProjects =
@@ -32,20 +35,23 @@ export default function ProjectsSection() {
         <div data-reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-[12px] tabular-nums text-[var(--accent)]">
-              03 / Proyek GitHub
+              {t('03 / Proyek GitHub', '03 / GitHub Projects')}
             </p>
-            <h2 className="text-[28px] sm:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
-              Proyek dari github.com/AdhaRafi
+            <h2 className="text-[28px] sm:text-[36px] font-medium leading-[1.26] tracking-[-0.02em] text-[var(--text-primary)]">
+              {t('Proyek dari', 'Projects from')}{' '}
+              <HoverPill href="https://github.com/AdhaRafi">github.com/AdhaRafi</HoverPill>
             </h2>
             <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
-              Repositori nyata meliputi open source, aplikasi web fullstack, 3D interaktif,
-              hingga aplikasi Android dan AI
+              {t(
+                'Repositori nyata meliputi open source, aplikasi web fullstack, 3D interaktif, hingga aplikasi Android dan AI',
+                'Real repositories spanning open source, fullstack web platforms, interactive 3D apps, and Android AI tools'
+              )}
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filter kategori proyek"
+            aria-label={t('Filter kategori proyek', 'Filter project categories')}
             className="inline-flex flex-wrap self-start rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-card)] p-1 lg:self-auto"
           >
             {FILTERS.map((item) => {
@@ -63,7 +69,7 @@ export default function ProjectsSection() {
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {item.label}
+                  {lang === 'en' ? item.labelEn : item.label}
                 </button>
               );
             })}
@@ -72,27 +78,30 @@ export default function ProjectsSection() {
 
         {/* 3-Column ProjectCard Grid displaying real captured Home & Dashboard screenshots */}
         <div data-reveal data-delay="1" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              title={project.title}
-              description={project.desc}
-              meta={
-                project.stars
-                  ? `${project.categoryBadge} · ★ ${project.stars} · ${project.year}`
-                  : `${project.categoryBadge} · ${project.year}`
-              }
-              tags={project.tags}
-              imgSrc={project.image}
-              imgClassName={
-                project.id === 'proj_pasarnusa' ? 'object-left-top' : 'object-top'
-              }
-              link={project.primaryBtnUrl}
-              linkText={project.primaryBtnText}
-              secondaryLink={project.secondaryBtnUrl}
-              secondaryLinkText={project.secondaryBtnText}
-            />
-          ))}
+          {visibleProjects.map((project) => {
+            const badge = lang === 'en' ? project.categoryBadgeEn : project.categoryBadge;
+            return (
+              <ProjectCard
+                key={project.id}
+                title={lang === 'en' ? project.titleEn : project.title}
+                description={lang === 'en' ? project.descEn : project.desc}
+                meta={
+                  project.stars
+                    ? `${badge} · ★ ${project.stars} · ${project.year}`
+                    : `${badge} · ${project.year}`
+                }
+                tags={project.tags}
+                imgSrc={project.image}
+                imgClassName={
+                  project.id === 'proj_pasarnusa' ? 'object-left-top' : 'object-top'
+                }
+                link={project.primaryBtnUrl}
+                linkText={lang === 'en' ? project.primaryBtnTextEn : project.primaryBtnText}
+                secondaryLink={project.secondaryBtnUrl}
+                secondaryLinkText={project.secondaryBtnText}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

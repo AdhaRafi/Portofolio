@@ -1,23 +1,54 @@
 'use client';
 
-import { Gamepad2, Globe, Palette, Terminal, Users } from 'lucide-react';
+import { Code2, Globe, Palette, Terminal, Users } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
 const LANGUAGES = [
-  { code: 'ID', name: 'Bahasa Indonesia', level: 'Penutur asli' },
-  { code: 'EN', name: 'Bahasa Inggris', level: 'Kemampuan kerja dasar' },
+  {
+    code: 'ID',
+    name: 'Bahasa Indonesia',
+    nameEn: 'Indonesian',
+    level: 'Penutur asli',
+    levelEn: 'Native',
+  },
+  {
+    code: 'EN',
+    name: 'Bahasa Inggris',
+    nameEn: 'English',
+    level: 'Kemampuan kerja dasar',
+    levelEn: 'Working proficiency',
+  },
 ];
 
 const INTERESTS = [
-  { icon: Gamepad2, label: 'Kompetisi esports & strategi Free Fire' },
-  { icon: Palette, label: 'Eksplorasi desain antarmuka UI/UX' },
-  { icon: Terminal, label: 'Arsitektur web & teknologi baru' },
-  { icon: Users, label: 'Kolaborasi komunitas dan proyek tim' },
+  {
+    icon: Code2,
+    label: 'Kontribusi open source & alat developer',
+    labelEn: 'Open-source contributions & developer tools',
+  },
+  {
+    icon: Palette,
+    label: 'Eksplorasi desain antarmuka UI/UX',
+    labelEn: 'UI/UX interface design exploration',
+  },
+  {
+    icon: Terminal,
+    label: 'Arsitektur web & teknologi baru',
+    labelEn: 'Web architecture & emerging tech',
+  },
+  {
+    icon: Users,
+    label: 'Kolaborasi komunitas dan proyek tim',
+    labelEn: 'Community & team project collaboration',
+  },
 ];
 
 export default function ExtrasSection() {
+  const { lang, t } = useLang();
+
   return (
     <section
-      aria-label="Bahasa dan minat"
+      aria-label={t('Bahasa dan minat', 'Languages and interests')}
       className="border-b border-[var(--border-hairline)] py-16 lg:py-20"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
@@ -31,26 +62,26 @@ export default function ExtrasSection() {
                 aria-hidden="true"
               />
               <h3 className="text-[16px] font-medium text-[var(--text-primary)]">
-                Bahasa
+                {t('Bahasa', 'Languages')}
               </h3>
             </div>
 
             <div className="space-y-3">
-              {LANGUAGES.map((lang) => (
+              {LANGUAGES.map((item) => (
                 <div
-                  key={lang.code}
+                  key={item.code}
                   className="flex items-center justify-between gap-4 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-raised)] font-mono text-[12px] font-medium text-[var(--text-secondary)]">
-                      {lang.code}
+                      {item.code}
                     </span>
                     <span className="text-[14px] font-medium text-[var(--text-primary)]">
-                      {lang.name}
+                      {lang === 'en' ? item.nameEn : item.name}
                     </span>
                   </div>
                   <span className="font-mono text-[12px] text-[var(--text-muted)]">
-                    {lang.level}
+                    {lang === 'en' ? item.levelEn : item.level}
                   </span>
                 </div>
               ))}
@@ -66,7 +97,7 @@ export default function ExtrasSection() {
                 aria-hidden="true"
               />
               <h3 className="text-[16px] font-medium text-[var(--text-primary)]">
-                Minat dan fokus
+                {t('Minat dan fokus', 'Interests and focus')}
               </h3>
             </div>
 
@@ -84,7 +115,7 @@ export default function ExtrasSection() {
                       aria-hidden="true"
                     />
                     <span className="text-[14px] text-[var(--text-primary)]">
-                      {item.label}
+                      {lang === 'en' ? item.labelEn : item.label}
                     </span>
                   </div>
                 );

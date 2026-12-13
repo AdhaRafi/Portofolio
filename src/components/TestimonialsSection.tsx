@@ -5,11 +5,18 @@ import { ref, push, onValue } from 'firebase/database';
 import { Send, Star } from 'lucide-react';
 import { INITIAL_TESTIMONIALS, type TestimonialItem } from '@/data/testimonials';
 import { getFirebaseDb } from '@/lib/firebase';
+import { useLang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
 
-const ROLE_PRESETS = ['Rekan SMK', 'Klien', 'Guru', 'Pengunjung'];
+const ROLE_PRESETS = [
+  { id: 'Rekan SMK', en: 'School Peer' },
+  { id: 'Klien', en: 'Client' },
+  { id: 'Guru', en: 'Mentor' },
+  { id: 'Pengunjung', en: 'Visitor' },
+];
 
 export default function TestimonialsSection() {
+  const { lang, t } = useLang();
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>(INITIAL_TESTIMONIALS);
 
   const [rating, setRating] = useState(5);
@@ -69,7 +76,7 @@ export default function TestimonialsSection() {
     const newTestimonial: TestimonialItem = {
       id: `testi_${Date.now()}`,
       name: name.trim(),
-      role: role.trim() || 'Rekan kolaborasi',
+      role: role.trim() || t('Rekan kolaborasi', 'Collaborator'),
       message: message.trim(),
       rating,
       timestamp: Date.now(),
@@ -119,13 +126,16 @@ export default function TestimonialsSection() {
         <div data-reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-[12px] tabular-nums text-[var(--accent)]">
-              07 / Testimoni
+              {t('07 / Testimoni', '07 / Testimonials')}
             </p>
             <h2 className="text-[28px] sm:text-[36px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
-              Ulasan rekan dan klien
+              {t('Ulasan rekan dan klien', 'Notes from peers and clients')}
             </h2>
             <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
-              Catatan kerja sama dari teman sejurusan, rekan tim, dan klien desain
+              {t(
+                'Catatan kerja sama dari teman sejurusan, rekan tim, dan klien desain',
+                'Feedback from classmates, fellow developers, and design collaborators'
+              )}
             </p>
           </div>
 
@@ -141,7 +151,9 @@ export default function TestimonialsSection() {
             <span aria-hidden="true" className="text-[var(--text-muted)]">
               ·
             </span>
-            <span className="text-[var(--text-muted)]">{testimonials.length} ulasan</span>
+            <span className="text-[var(--text-muted)]">
+              {testimonials.length} {t('ulasan', 'reviews')}
+            </span>
           </div>
         </div>
 
@@ -151,24 +163,29 @@ export default function TestimonialsSection() {
           <div data-reveal data-delay="1" className="lg:col-span-5 surface-card p-6">
             <div className="mb-5 space-y-1">
               <h3 className="text-[16px] font-medium text-[var(--text-primary)]">
-                Tulis ulasan
+                {t('Tulis ulasan', 'Leave a review')}
               </h3>
               <p className="text-[13px] text-[var(--text-muted)]">
-                Ulasan tersimpan dan langsung muncul di daftar samping
+                {t(
+                  'Ulasan tersimpan dan langsung muncul di daftar samping',
+                  'Your note is saved and appears immediately in the list'
+                )}
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Rating picker */}
               <div className="flex items-center justify-between gap-4">
-                <span className="text-[13px] text-[var(--text-secondary)]">Penilaian</span>
+                <span className="text-[13px] text-[var(--text-secondary)]">
+                  {t('Penilaian', 'Rating')}
+                </span>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setRating(star)}
-                      aria-label={`Beri ${star} dari 5 bintang`}
+                      aria-label={t(`Beri ${star} dari 5 bintang`, `Rate ${star} out of 5 stars`)}
                       className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] transition-colors duration-150 hover:bg-[var(--bg-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
                       <Star
@@ -193,12 +210,12 @@ export default function TestimonialsSection() {
                   htmlFor="testi-name"
                   className="block text-[13px] text-[var(--text-secondary)]"
                 >
-                  Nama
+                  {t('Nama', 'Name')}
                 </label>
                 <input
                   id="testi-name"
                   type="text"
-                  placeholder="Nama lengkap"
+                  placeholder={t('Nama lengkap', 'Full name')}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   maxLength={40}
@@ -212,32 +229,35 @@ export default function TestimonialsSection() {
                   htmlFor="testi-role"
                   className="block text-[13px] text-[var(--text-secondary)]"
                 >
-                  Hubungan
+                  {t('Hubungan', 'Role / Relation')}
                 </label>
                 <input
                   id="testi-role"
                   type="text"
-                  placeholder="Rekan SMK, Klien, atau Guru"
+                  placeholder={t('Rekan SMK, Klien, atau Guru', 'Peer, Client, or Mentor')}
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                   maxLength={30}
                   className="h-10 w-full rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors duration-150 focus:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/30"
                 />
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {ROLE_PRESETS.map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setRole(preset)}
-                      className={`h-7 cursor-pointer rounded-[6px] border px-3 text-[12px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
-                        role === preset
-                          ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--accent)]'
-                          : 'border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {preset}
-                    </button>
-                  ))}
+                  {ROLE_PRESETS.map((preset) => {
+                    const label = lang === 'en' ? preset.en : preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => setRole(label)}
+                        className={`h-7 cursor-pointer rounded-[6px] border px-3 text-[12px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                          role === label
+                            ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--accent)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -246,11 +266,11 @@ export default function TestimonialsSection() {
                   htmlFor="testi-message"
                   className="block text-[13px] text-[var(--text-secondary)]"
                 >
-                  Pesan
+                  {t('Pesan', 'Message')}
                 </label>
                 <textarea
                   id="testi-message"
-                  placeholder="Tulis ulasan singkat"
+                  placeholder={t('Tulis ulasan singkat', 'Write a short review')}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   maxLength={280}
@@ -265,7 +285,9 @@ export default function TestimonialsSection() {
                   aria-live="polite"
                   className="text-[12px] font-mono text-[var(--positive)]"
                 >
-                  {submitSuccess ? 'Ulasan berhasil disimpan' : ''}
+                  {submitSuccess
+                    ? t('Ulasan berhasil disimpan', 'Review saved successfully')
+                    : ''}
                 </p>
 
                 <button
@@ -273,7 +295,11 @@ export default function TestimonialsSection() {
                   disabled={submitting}
                   className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-4 text-[13px] font-medium text-[var(--btn-primary-text)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] hover:bg-[var(--btn-primary-hover)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 >
-                  <span>{submitting ? 'Mengirim' : 'Kirim ulasan'}</span>
+                  <span>
+                    {submitting
+                      ? t('Mengirim', 'Sending')
+                      : t('Kirim ulasan', 'Submit review')}
+                  </span>
                   <Send className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </div>
@@ -301,7 +327,7 @@ export default function TestimonialsSection() {
                           {testi.name}
                         </h4>
                         <p className="truncate font-mono text-[12px] text-[var(--text-muted)]">
-                          {testi.role}
+                          {lang === 'en' && testi.roleEn ? testi.roleEn : testi.role}
                         </p>
                       </div>
                     </div>
@@ -317,7 +343,7 @@ export default function TestimonialsSection() {
                   </div>
 
                   <p className="text-[14px] leading-[1.6] text-[var(--text-secondary)]">
-                    {testi.message}
+                    {lang === 'en' && testi.messageEn ? testi.messageEn : testi.message}
                   </p>
                 </div>
 
