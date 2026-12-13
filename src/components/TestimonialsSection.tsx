@@ -1,10 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { ref, push, onValue } from 'firebase/database';
+import { useState, useEffect, useRef } from 'react';
 import { Send, Star } from 'lucide-react';
 import { INITIAL_TESTIMONIALS, type TestimonialItem } from '@/data/testimonials';
-import { getFirebaseDb } from '@/lib/firebase';
 import { useLang } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
 
@@ -17,6 +15,7 @@ const ROLE_PRESETS = [
 
 export default function TestimonialsSection() {
   const { lang, t } = useLang();
+  const sectionRef = useRef<HTMLElement>(null);
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>(INITIAL_TESTIMONIALS);
 
   const [rating, setRating] = useState(5);
@@ -41,31 +40,64 @@ export default function TestimonialsSection() {
       // Ignore storage read errors
     }
 
-    try {
-      const db = getFirebaseDb();
-      if (db) {
-        const testiRef = ref(db, 'testimonials_messages');
-        const unsubscribe = onValue(testiRef, (snapshot) => {
-          const data = snapshot.val();
-          if (data) {
-            const list: TestimonialItem[] = Object.keys(data).map((key) => ({
-              id: key,
-              ...data[key],
-            }));
-            list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            setTestimonials(list);
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-            } catch {
-              // Ignore storage write errors
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    let unsubscribe: (() => void) | null = null;
+    let cancelled = false;
+    let loaded = false;
+
+    const connectFirebase = async () => {
+      if (loaded || cancelled) return;
+      loaded = true;
+      try {
+        const [{ getFirebaseDb }, { ref, onValue }] = await Promise.all([
+          import('@/lib/firebase'),
+          import('firebase/database'),
+        ]);
+        if (cancelled) return;
+        const db = getFirebaseDb();
+        if (db) {
+          const testiRef = ref(db, 'testimonials_messages');
+          unsubscribe = onValue(testiRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+              const list: TestimonialItem[] = Object.keys(data).map((key) => ({
+                id: key,
+                ...data[key],
+              }));
+              list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+              setTestimonials(list);
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+              } catch {
+                // Ignore storage write errors
+              }
             }
-          }
-        });
-        return () => unsubscribe();
+          });
+        }
+      } catch {
+        // Fall back to local/default list when Firebase is unreachable
       }
-    } catch {
-      // Fall back to local/default list when Firebase is unreachable
-    }
+    };
+
+    // Defer Firebase SDK download & connection until section approaches viewport
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          observer.disconnect();
+          void connectFirebase();
+        }
+      },
+      { rootMargin: '320px 0px' }
+    );
+    observer.observe(sectionEl);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      unsubscribe?.();
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -84,6 +116,10 @@ export default function TestimonialsSection() {
     };
 
     try {
+      const [{ getFirebaseDb }, { ref, push }] = await Promise.all([
+        import('@/lib/firebase'),
+        import('firebase/database'),
+      ]);
       const db = getFirebaseDb();
       if (db) {
         const testiRef = ref(db, 'testimonials_messages');
@@ -118,6 +154,7 @@ export default function TestimonialsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       className="scroll-mt-16 border-b border-[var(--border-hairline)] bg-[var(--bg-section-alt)] py-20 lg:py-24"
     >

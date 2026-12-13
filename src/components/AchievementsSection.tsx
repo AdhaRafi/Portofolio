@@ -57,8 +57,10 @@ export default function AchievementsSection() {
                   <img
                     src={featured.image}
                     alt={lang === 'en' ? featured.titleEn : featured.title}
-                    width={1280}
-                    height={720}
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-opacity duration-150 group-hover:opacity-90"
                   />
                   <span className="absolute right-3 bottom-3 inline-flex h-8 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-page)]/90 px-3 text-[12px] font-medium text-[var(--text-primary)] backdrop-blur-sm">

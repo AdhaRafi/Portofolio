@@ -92,7 +92,7 @@ export function LangToggle({
       type="button"
       tabIndex={tabIndex}
       onClick={toggleLang}
-      aria-label={isEn ? 'Ganti bahasa ke Indonesia' : 'Switch language to English'}
+      aria-label={isEn ? 'ID — Ganti bahasa ke Indonesia' : 'EN — Switch language to English'}
       title={isEn ? 'Ganti ke Bahasa Indonesia' : 'Switch to English'}
       className={`inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 font-mono text-[11px] font-medium tracking-[0.04em] text-[var(--text-secondary)] transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-out)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${className}`}
     >

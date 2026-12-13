@@ -88,7 +88,7 @@ export default function SkillsSection() {
                         {items.map((item) => (
                           <div
                             key={item.name}
-                            className="flex h-10 items-center gap-2 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-3"
+                            className="flex h-10 items-center gap-1.5 sm:gap-2 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 sm:px-3"
                           >
                             <span className="flex h-4 w-4 shrink-0 items-center justify-center">
                               <img
@@ -97,13 +97,15 @@ export default function SkillsSection() {
                                 aria-hidden="true"
                                 width={16}
                                 height={16}
+                                loading="lazy"
+                                decoding="async"
                                 className={`h-4 w-4 object-contain ${
                                   item.invertInDark ? 'dark:invert' : ''
                                 }`}
                                 draggable={false}
                               />
                             </span>
-                            <span className="truncate text-[13px] text-[var(--text-primary)]">
+                            <span className="truncate text-[12px] sm:text-[13px] text-[var(--text-primary)]">
                               {item.name}
                             </span>
                           </div>

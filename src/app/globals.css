@@ -105,6 +105,10 @@ body {
   font-family: var(--font-display-face), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
 }
 
+.font-script {
+  font-family: var(--font-script-face), "Caveat", cursive;
+}
+
 .font-mono,
 code,
 pre {
@@ -171,6 +175,68 @@ pre {
 
 .nav-capsule:hover::before {
   opacity: 1;
+}
+
+/* Progressive Multi-Layer Bottom Viewport Glass Blur (aakashmehra.com scroll edge veil) */
+.bottom-glass-layer,
+.bottom-glass-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bottom-glass-l1 {
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 44%, transparent 66%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 44%, transparent 66%);
+}
+
+.bottom-glass-l2 {
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 18%, black 42%, black 64%, transparent 86%);
+  mask-image: linear-gradient(to bottom, transparent 18%, black 42%, black 64%, transparent 86%);
+}
+
+.bottom-glass-l3 {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 36%, black 60%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 36%, black 60%, black 82%, transparent 100%);
+}
+
+.bottom-glass-l4 {
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 54%, black 78%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 54%, black 78%, black 100%);
+}
+
+.bottom-glass-l5 {
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 72%, black 96%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 72%, black 96%, black 100%);
+}
+
+.bottom-glass-tint {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.24) 52%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+}
+
+[data-theme="dark"] .bottom-glass-tint,
+.dark .bottom-glass-tint {
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 12, 14, 0) 0%,
+    rgba(12, 12, 14, 0.26) 52%,
+    rgba(12, 12, 14, 0.72) 100%
+  );
 }
 
 /* Liquid-Glass 3D Sphere Bubbles (Crystal White in Light Mode, Smoked Obsidian in Dark Mode) */

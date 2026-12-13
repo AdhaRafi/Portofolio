@@ -140,11 +140,12 @@ export default function HeroSection() {
           className="relative h-[54vh] min-h-[380px] w-full overflow-hidden bg-[#e5e7eb] dark:bg-[#d8d8dc] lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-[53%]"
         >
           <img
-            src="/assets/images/hero-dev.jpg"
+            src="/assets/images/hero-dev.webp"
             alt="Potret monokrom Adha Rafi Nurfaiz"
             width={768}
             height={1024}
             fetchPriority="high"
+            decoding="sync"
             className="h-full w-full object-cover object-[50%_34%] scale-[1.26] grayscale contrast-[1.38] brightness-[0.86] dark:contrast-[1.34] dark:brightness-[0.94]"
           />
 
@@ -188,7 +189,6 @@ export default function HeroSection() {
         {/* Top-Left Organic Curved Dog-Ear Page Peel ("Tentang Saya ↘") */}
         <Link
           href="#about"
-          aria-label="Buka bagian Tentang Saya"
           className="group absolute top-0 left-0 z-30 block h-[116px] w-[124px] transition-transform duration-300 ease-[var(--ease-out)] hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316]"
         >
           <svg
@@ -383,8 +383,12 @@ export default function HeroSection() {
               >
                 <div className="relative h-full w-full overflow-hidden rounded-[8px] bg-[#0a0a0d]">
                   <img
-                    src="/assets/images/antigravity-banner.jpg"
+                    src="/assets/images/antigravity-banner.webp"
                     alt=""
+                    width={92}
+                    height={130}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover opacity-90"
                   />
                   <div
@@ -412,12 +416,16 @@ export default function HeroSection() {
                   <img
                     src={
                       activeIdx === 2
-                        ? '/assets/images/projects/kickflip-live.png'
+                        ? '/assets/images/projects/kickflip-live.webp'
                         : activeIdx === 4
-                        ? '/assets/images/projects/wengpixel-home.png'
-                        : '/assets/images/projects/dunia-ikan-live.png'
+                        ? '/assets/images/projects/wengpixel-home.webp'
+                        : '/assets/images/projects/dunia-ikan-live.webp'
                     }
                     alt=""
+                    width={96}
+                    height={136}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
                   <div
@@ -447,8 +455,12 @@ export default function HeroSection() {
               >
                 <div className="relative h-full w-full overflow-hidden rounded-[8px] bg-[#0a0a0d]">
                   <img
-                    src="/assets/images/Pasarnusa.png"
+                    src="/assets/images/Pasarnusa.webp"
                     alt=""
+                    width={92}
+                    height={132}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-left-top opacity-90"
                   />
                   <div
@@ -554,10 +566,10 @@ export default function HeroSection() {
         {/* Sculpted Editorial Display Name (Inter Tight: tall upright Light line 1 + bold slanted Italic line 2) */}
         <div className="pointer-events-none absolute inset-x-0 top-[33vh] z-20 px-6 sm:px-10 lg:top-auto lg:bottom-[70px] lg:left-[18%] xl:left-[21%] lg:right-auto lg:px-0">
           <h1 className="font-display-name leading-[0.86] text-[#09090b] drop-shadow-[0_2px_18px_rgba(255,255,255,0.9)] dark:text-white dark:drop-shadow-[0_14px_40px_rgba(0,0,0,0.6)]">
-            <span className="block font-light not-italic tracking-[-0.04em] text-[52px] pl-10 sm:pl-20 sm:text-[74px] lg:pl-28 lg:text-[86px] xl:pl-36 xl:text-[98px]">
+            <span className="block font-light not-italic tracking-[-0.04em] text-[44px] pl-8 sm:pl-20 sm:text-[74px] lg:pl-28 lg:text-[86px] xl:pl-36 xl:text-[98px]">
               Adha
             </span>
-            <span className="block font-semibold italic tracking-[-0.045em] text-[52px] sm:text-[74px] lg:text-[86px] xl:text-[98px]">
+            <span className="block font-semibold italic tracking-[-0.045em] text-[44px] sm:text-[74px] lg:text-[86px] xl:text-[98px]">
               Rafi Nurfaiz
             </span>
           </h1>

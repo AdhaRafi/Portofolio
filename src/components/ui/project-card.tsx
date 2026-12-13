@@ -52,7 +52,10 @@ const ProjectCard = React.forwardRef<HTMLElement, ProjectCardProps>(
             <img
               src={imgSrc}
               alt={title}
+              width={960}
+              height={540}
               loading="lazy"
+              decoding="async"
               className={cn(
                 'h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.06]',
                 imgClassName

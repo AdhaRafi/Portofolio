@@ -37,7 +37,7 @@ export const DEFAULT_PORTFOLIO_ACHIEVEMENTS: Achievement[] = [
     descEn: 'Published a curated Model Context Protocol (MCP) server starter pack repository earning over 101 GitHub stars from the developer community.',
     tags: ['101★ GitHub', 'MCP', 'Open source'],
     tagsEn: ['101★ GitHub', 'MCP', 'Open source'],
-    image: '/assets/images/antigravity-banner.jpg',
+    image: '/assets/images/antigravity-banner.webp',
     previewType: 'image',
   },
   {

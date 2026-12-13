@@ -80,7 +80,7 @@ interface AsciiFaceCanvasProps {
 }
 
 export default function AsciiFaceCanvas({
-  imageSrc = '/assets/images/footer-face.jpg',
+  imageSrc = '/assets/images/footer-face.webp',
   className = '',
 }: AsciiFaceCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -130,7 +130,7 @@ export default function AsciiFaceCanvas({
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.src = imageSrc;
+    let hasStartedLoad = false;
 
     // Pure 3D crown-silhouette positioning formed exclusively by tech stack badges
     const updateCrownPositions = (angle: number) => {
@@ -585,11 +585,15 @@ export default function AsciiFaceCanvas({
       renderFrame(lastFrameTime);
     };
 
-    if (img.complete && img.naturalWidth > 0) {
-      handleLoad();
-    } else {
+    const startImageLoad = () => {
+      if (hasStartedLoad || cancelled) return;
+      hasStartedLoad = true;
       img.addEventListener('load', handleLoad);
-    }
+      img.src = imageSrc;
+      if (img.complete && img.naturalWidth > 0) {
+        handleLoad();
+      }
+    };
 
     const themeObserver = new MutationObserver(() => {
       const nextDark = readThemeIsDark();
@@ -606,7 +610,7 @@ export default function AsciiFaceCanvas({
     });
 
     const resizeObserver = new ResizeObserver(() => {
-      if (cancelled || !img.complete || img.naturalWidth === 0) return;
+      if (cancelled || !hasStartedLoad || !img.complete || img.naturalWidth === 0) return;
       const nextW = Math.max(
         300,
         Math.min(480, Math.round(container.getBoundingClientRect().width || 460))
@@ -622,19 +626,24 @@ export default function AsciiFaceCanvas({
     });
     resizeObserver.observe(container);
 
+    // Defer image fetch & 4,500-cell rasterization until Footer approaches viewport (0ms initial TBT)
     const visibilityObserver = new IntersectionObserver(
       (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible && cells.length > 0) {
-          lastFrameTime = performance.now();
-          ensureLoop();
-          if (reducedMotion) renderFrame(lastFrameTime);
-        } else if (!isVisible && rafId) {
+        isVisible = entries[0]?.isIntersecting ?? false;
+        if (isVisible) {
+          if (!hasStartedLoad) {
+            startImageLoad();
+          } else if (cells.length > 0) {
+            lastFrameTime = performance.now();
+            ensureLoop();
+            if (reducedMotion) renderFrame(lastFrameTime);
+          }
+        } else if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = 0;
         }
       },
-      { threshold: 0.02 }
+      { rootMargin: '420px 0px', threshold: 0.01 }
     );
     visibilityObserver.observe(container);
 
@@ -661,7 +670,7 @@ export default function AsciiFaceCanvas({
   return (
     <div
       ref={containerRef}
-      className={`relative mx-auto flex w-full max-w-[480px] flex-col items-center justify-center ${className}`}
+      className={`relative mx-auto flex min-h-[420px] sm:min-h-[560px] w-full max-w-[480px] flex-col items-center justify-center ${className}`}
     >
       {/* Pure 20-Icon 3D Crown Silhouette (12 base-ring icons + 8 alternating tall/mid peak icons) */}
       <div
@@ -706,6 +715,8 @@ export default function AsciiFaceCanvas({
                   alt={node.name}
                   width={18}
                   height={18}
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className={`object-contain ${iconSize} ${
                     node.invertInDark ? 'dark:invert' : ''

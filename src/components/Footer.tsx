@@ -2,32 +2,20 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Send } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
 import AsciiFaceCanvas from './AsciiFaceCanvas';
+import HalftoneWordmark from './HalftoneWordmark';
 import { GithubIcon, InstagramIcon } from './SocialIcons';
 
-const NAV_COLUMNS = [
-  {
-    title: 'Navigasi',
-    titleEn: 'Navigation',
-    links: [
-      { label: 'Tentang', labelEn: 'About', href: '#about' },
-      { label: 'Keahlian', labelEn: 'Skills', href: '#skills' },
-      { label: 'Proyek', labelEn: 'Projects', href: '#portfolio' },
-      { label: 'Perjalanan', labelEn: 'Journey', href: '#experience' },
-    ],
-  },
-  {
-    title: 'Bagian lain',
-    titleEn: 'More',
-    links: [
-      { label: 'Layanan', labelEn: 'Services', href: '#services' },
-      { label: 'Pencapaian', labelEn: 'Achievements', href: '#achievements' },
-      { label: 'Testimoni', labelEn: 'Testimonials', href: '#testimonials' },
-      { label: 'Kontak', labelEn: 'Contact', href: '#contact' },
-    ],
-  },
+const FOOTER_LINKS = [
+  { label: 'Proyek', labelEn: 'Projects', href: '#portfolio' },
+  { label: 'Keahlian', labelEn: 'Skills', href: '#skills' },
+  { label: 'Tentang', labelEn: 'About', href: '#about' },
+  { label: 'Layanan', labelEn: 'Services', href: '#services' },
+  { label: 'Kontak', labelEn: 'Contact', href: '#contact' },
+  { label: 'Pratinjau 3D', labelEn: '3D Preview', href: '/preview' },
+  { label: 'Admin', labelEn: 'Admin', href: '/admin' },
 ] as const;
 
 export default function Footer() {
@@ -69,14 +57,12 @@ export default function Footer() {
       const rect = showcase.getBoundingClientRect();
       const vh = window.innerHeight || 900;
 
-      // Scrub smoothly as footer rises from viewport bottom into reading position
       const pPos = (vh * 0.94 - rect.top) / (vh * 0.62);
-      // Guarantee full 100% illumination when scrolled to the bottom on any monitor height
       const remaining = Math.max(
         0,
         document.documentElement.scrollHeight - vh - window.scrollY
       );
-      const pBottom = remaining < 160 ? 1 - remaining / 160 : 0;
+      const pBottom = remaining < 220 ? 1 - remaining / 220 : 0;
       const progress = Math.max(0, Math.min(1, Math.max(pPos, pBottom)));
 
       applyProgress(progress);
@@ -108,8 +94,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-section-alt)] text-[var(--text-primary)] dark:bg-[#09090b] dark:text-[#f4f4f5] transition-colors duration-300">
-      {/* Editorial Interactive ASCII Portrait + 3D Tech Stack Crown Band */}
+    <footer className="overflow-x-clip border-t border-[var(--border-hairline)] bg-[var(--bg-section-alt)] text-[var(--text-primary)] dark:bg-[#09090b] dark:text-[#f4f4f5] transition-colors duration-300">
+      {/* 1. Editorial Interactive ASCII Portrait + 20-Icon 3D Tech Stack Crown Band */}
       <div ref={showcaseRef} className="mx-auto max-w-[1320px] px-6 py-20 lg:px-8 lg:py-24">
         <div
           data-reveal
@@ -135,7 +121,7 @@ export default function Footer() {
             </h2>
           </div>
 
-          {/* Center: Theme-Adaptive Interactive ASCII Portrait + Orbiting Tech Stack Crown */}
+          {/* Center: Theme-Adaptive Interactive ASCII Portrait + Pure Tech Stack Crown */}
           <div className="flex flex-col items-center">
             <AsciiFaceCanvas />
           </div>
@@ -166,125 +152,110 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Compact Studio Navigation & Meta Footer */}
-      <div className="border-t border-[var(--border-hairline)]">
-        <div data-reveal className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-            {/* Brand column */}
-            <div className="md:col-span-5 space-y-4">
-              <Link
-                href="#home"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTop();
-                }}
-                className="inline-flex items-center gap-2 text-[var(--text-primary)] rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                <img
-                  src="/assets/images/tree-logo.png"
-                  alt=""
-                  aria-hidden="true"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 object-contain dark:invert"
-                />
-                <span className="text-[17px] font-semibold leading-none tracking-[-0.02em]">
-                  RafiKuy
-                </span>
-              </Link>
+      {/* 2. Expressive Mixed-Type CTA Band + Tilted Squircle Button (aakashmehra.com inspired) */}
+      <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-page)] dark:bg-[#09090b]">
+        <div
+          data-reveal
+          className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-10 px-6 py-20 sm:py-24 lg:flex-row lg:items-center lg:px-10"
+        >
+          <div>
+            <h2 className="leading-[0.95]">
+              <span className="font-display-name block text-[42px] sm:text-[62px] lg:text-[78px] font-semibold tracking-[-0.045em] text-[var(--text-primary)]">
+                {t('Mari bangun', "Let's build")}
+              </span>
+              <span className="font-script block pl-6 sm:pl-14 text-[46px] sm:text-[68px] lg:text-[84px] font-bold leading-[1.02] text-[var(--accent)]">
+                {t('sesuatu yang berkesan.', 'something remarkable.')}
+              </span>
+            </h2>
+          </div>
 
-              <p className="max-w-xs text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+          <Link
+            href="#contact"
+            className="group inline-flex items-center gap-3 rounded-[28px] bg-[#09090b] px-7 py-4 sm:px-8 sm:py-5 text-[16px] sm:text-[18px] font-medium tracking-[-0.015em] text-white shadow-[0_18px_40px_-12px_rgba(9,9,11,0.42)] -rotate-[6deg] lg:-rotate-[10deg] transition-[transform,box-shadow,background-color] duration-[420ms] ease-[cubic-bezier(0.25,1,0.5,1)] hover:rotate-0 hover:scale-[1.05] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-page)] dark:bg-white dark:text-[#09090b] dark:shadow-[0_20px_44px_-12px_rgba(0,0,0,0.75)] lg:mr-6"
+          >
+            <span>{t('Mulai proyek', 'Start a project')}</span>
+            <ArrowUpRight
+              className="h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+      </div>
+
+      {/* 3. Centered Single-Row Links + Top-Right Circular Social Buttons */}
+      <div className="relative border-t border-[var(--border-hairline)] bg-[var(--bg-page)] dark:bg-[#09090b]">
+        <div className="mx-auto max-w-[1320px] px-6 pt-12 pb-8 lg:px-10">
+          {/* Desktop top-right circular social buttons (stacked cleanly below links on mobile) */}
+          <div className="relative flex flex-col items-center gap-6">
+            <nav
+              aria-label={t('Navigasi footer', 'Footer navigation')}
+              className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[14px] font-medium text-[var(--text-secondary)]"
+            >
+              {FOOTER_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
+                >
+                  {lang === 'en' ? item.labelEn : item.label}
+                </Link>
+              ))}
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="inline-flex cursor-pointer items-center gap-1 transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
+              >
+                <span>{t('Ke atas', 'Top')}</span>
+                <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </nav>
+
+            <div className="flex items-center gap-2.5 lg:absolute lg:top-0 lg:right-0 lg:-translate-y-1.5">
+              <a
+                href="https://github.com/AdhaRafi"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Adha Rafi"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs transition-[transform,background-color,border-color,color] duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                <GithubIcon className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/rafiiwow_"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Adha Rafi"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs transition-[transform,background-color,border-color,color] duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                <InstagramIcon className="h-4 w-4" />
+              </a>
+              <Link
+                href="#contact"
+                aria-label={t('Kirim pesan', 'Send a message')}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs transition-[transform,background-color,border-color,color] duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                <Send className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="space-y-1.5 text-center">
+              <p className="text-[13px] text-[var(--text-secondary)]">
                 {t(
-                  'Portofolio Adha Rafi Nurfaiz — pengembangan web fullstack dan perancangan antarmuka UI/UX dari Purwokerto.',
-                  'Portfolio of Adha Rafi Nurfaiz — fullstack web engineering and UI/UX design from Purwokerto, Indonesia.'
+                  '© 2026 Adha Rafi Nurfaiz. Hak cipta dilindungi.',
+                  '© 2026 Adha Rafi Nurfaiz. All rights reserved.'
                 )}
               </p>
-
-              <div className="flex items-center gap-2 pt-1">
-                <a
-                  href="https://github.com/AdhaRafi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                >
-                  <GithubIcon className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.instagram.com/rafiiwow_"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                >
-                  <InstagramIcon className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-
-            {/* Navigation columns */}
-            <div className="md:col-span-7 grid grid-cols-2 gap-8 sm:grid-cols-3">
-              {NAV_COLUMNS.map((col) => (
-                <div key={col.title} className="space-y-3">
-                  <h3 className="text-[13px] font-medium text-[var(--text-primary)]">
-                    {lang === 'en' ? col.titleEn : col.title}
-                  </h3>
-                  <ul className="space-y-2 text-[14px] text-[var(--text-secondary)]">
-                    {col.links.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          href={item.href}
-                          className="transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
-                        >
-                          {lang === 'en' ? item.labelEn : item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-
-              <div className="space-y-3">
-                <h3 className="text-[13px] font-medium text-[var(--text-primary)]">
-                  {t('Tautan', 'Links')}
-                </h3>
-                <ul className="space-y-2 text-[14px] text-[var(--text-secondary)]">
-                  <li>
-                    <Link
-                      href="/preview"
-                      className="transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
-                    >
-                      {t('Pratinjau 3D', '3D Preview')}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/admin"
-                      className="transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
-                    >
-                      {t('Panel admin', 'Admin panel')}
-                    </Link>
-                  </li>
-                  <li>
-                    <button
-                      type="button"
-                      onClick={scrollToTop}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-left transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
-                    >
-                      <span>{t('Kembali ke atas', 'Back to top')}</span>
-                      <ArrowUp className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                    </button>
-                  </li>
-                </ul>
-              </div>
+              <p className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                {t('Purwokerto, Jawa Tengah · 2026', 'Purwokerto, Central Java · 2026')}
+              </p>
             </div>
           </div>
+        </div>
 
-          {/* Bottom meta bar */}
-          <div className="mt-12 flex flex-col items-start justify-between gap-2 border-t border-[var(--border-hairline)] pt-6 font-mono text-[12px] text-[var(--text-muted)] sm:flex-row sm:items-center">
-            <p className="tabular-nums">© 2026 Adha Rafi Nurfaiz</p>
-            <p>{t('Purwokerto, Jawa Tengah', 'Purwokerto, Central Java, ID')}</p>
-          </div>
+        {/* 4. Giant Edge-to-Edge Halftone Dot-Matrix Brand Wordmark ("rafikuy") */}
+        <div className="pt-4">
+          <HalftoneWordmark text="rafikuy" />
         </div>
       </div>
     </footer>

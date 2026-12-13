@@ -106,6 +106,7 @@ export default function Navbar() {
   return (
     <header
       aria-hidden={!visible}
+      inert={!visible}
       className={`fixed top-4 right-0 left-0 z-40 flex justify-center px-4 pointer-events-none transition-[transform,opacity] duration-300 ease-[var(--ease-out)] ${
         visible
           ? 'translate-y-0 scale-100 opacity-100'
@@ -129,11 +130,13 @@ export default function Navbar() {
             className="group inline-flex min-w-0 items-center gap-2 rounded-full py-1 pl-1.5 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <img
-              src="/assets/images/tree-logo.png"
+              src="/assets/images/tree-logo-sm.webp"
               alt=""
               aria-hidden="true"
               width={18}
               height={18}
+              loading="lazy"
+              decoding="async"
               className="h-[18px] w-[18px] shrink-0 object-contain dark:invert transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-110"
             />
             <span className="truncate text-[13px] font-semibold uppercase tracking-[0.04em] text-[var(--text-primary)] transition-[letter-spacing,color] duration-300 ease-[var(--ease-out)] group-hover:tracking-[0.13em] group-hover:text-[var(--accent)]">
@@ -224,6 +227,7 @@ export default function Navbar() {
         {/* Morphing Collapsible Menu Inside the Same Floating Capsule */}
         <div
           aria-hidden={!expanded}
+          inert={!expanded}
           className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-out)] ${
             expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
           }`}

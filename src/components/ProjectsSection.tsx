@@ -37,9 +37,14 @@ export default function ProjectsSection() {
             <p className="font-mono text-[12px] tabular-nums text-[var(--accent)]">
               {t('03 / Proyek GitHub', '03 / GitHub Projects')}
             </p>
-            <h2 className="text-[28px] sm:text-[36px] font-medium leading-[1.26] tracking-[-0.02em] text-[var(--text-primary)]">
+            <h2 className="text-[24px] sm:text-[36px] font-medium leading-[1.26] tracking-[-0.02em] text-[var(--text-primary)]">
               {t('Proyek dari', 'Projects from')}{' '}
-              <HoverPill href="https://github.com/AdhaRafi">github.com/AdhaRafi</HoverPill>
+              <HoverPill
+                href="https://github.com/AdhaRafi"
+                className="text-[0.88em] sm:text-[1em]"
+              >
+                github.com/AdhaRafi
+              </HoverPill>
             </h2>
             <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
               {t(
