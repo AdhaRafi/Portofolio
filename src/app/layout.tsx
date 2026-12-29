@@ -110,39 +110,54 @@ export const metadata: Metadata = {
   },
 };
 
-const PERSON_JSON_LD = {
+const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Adha Rafi Nurfaiz",
-  alternateName: "RafiKuy",
-  url: SITE_URL,
-  image: `${SITE_URL}/assets/images/hero-dev.webp`,
-  jobTitle: "Fullstack Web Developer & UI/UX Designer",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Purwokerto",
-    addressRegion: "Jawa Tengah",
-    addressCountry: "ID",
-  },
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "SMK Telkom Purwokerto",
-  },
-  sameAs: [
-    "https://github.com/AdhaRafi",
-    "https://www.instagram.com/rafiiwow_",
-  ],
-  knowsAbout: [
-    "Laravel",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "PostgreSQL",
-    "MySQL",
-    "Three.js",
-    "Figma",
-    "UI/UX Design",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Adha Rafi Nurfaiz",
+      alternateName: "RafiKuy",
+      url: SITE_URL,
+      image: `${SITE_URL}/assets/images/hero-dev.webp`,
+      jobTitle: "Fullstack Web Developer & UI/UX Designer",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Purwokerto",
+        addressRegion: "Jawa Tengah",
+        addressCountry: "ID",
+      },
+      alumniOf: {
+        "@type": "EducationalOrganization",
+        name: "SMK Telkom Purwokerto",
+      },
+      sameAs: [
+        "https://github.com/AdhaRafi",
+        "https://www.instagram.com/rafiiwow_",
+      ],
+      knowsAbout: [
+        "Laravel",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "MySQL",
+        "Three.js",
+        "Figma",
+        "UI/UX Design",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Adha Rafi Nurfaiz — RafiKuy",
+      description:
+        "Portofolio Adha Rafi Nurfaiz (RafiKuy), pengembang web fullstack Laravel, Next.js, React, TypeScript, dan perancang UI/UX dari SMK Telkom Purwokerto.",
+      inLanguage: ["id", "en"],
+      author: { "@id": `${SITE_URL}/#person` },
+    },
   ],
 };
 
@@ -159,6 +174,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/images/hero-dev.webp"
+          fetchPriority="high"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -175,7 +196,7 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
       </head>
       <body className="antialiased">

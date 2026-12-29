@@ -46,7 +46,7 @@ export default function AchievementsSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Featured visual achievement */}
           {featured && (
-            <article data-reveal data-delay="1" className="lg:col-span-6 surface-card flex flex-col overflow-hidden">
+            <article data-reveal data-delay="1" className="lg:col-span-6 surface-card motion-card flex flex-col overflow-hidden">
               {featured.image && (
                 <button
                   type="button"
@@ -61,9 +61,9 @@ export default function AchievementsSection() {
                     height={540}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-opacity duration-150 group-hover:opacity-90"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"
                   />
-                  <span className="absolute right-3 bottom-3 inline-flex h-8 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-page)]/90 px-3 text-[12px] font-medium text-[var(--text-primary)] backdrop-blur-sm">
+                  <span className="absolute right-3 bottom-3 inline-flex h-8 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-page)]/90 px-3 text-[12px] font-medium text-[var(--text-primary)] backdrop-blur-sm transition-transform duration-300 ease-[var(--ease-out)] group-hover:-translate-y-0.5">
                     <Expand className="h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.5} aria-hidden="true" />
                     <span>{t('Perbesar foto', 'Expand photo')}</span>
                   </span>
@@ -102,9 +102,9 @@ export default function AchievementsSection() {
           )}
 
           {/* Other achievements structured vertical ledger */}
-          <div data-reveal data-delay="2" className="lg:col-span-6 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-card)] divide-y divide-[var(--border-hairline)]">
+          <div data-reveal-group className="lg:col-span-6 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--bg-card)] divide-y divide-[var(--border-hairline)]">
             {otherAchievements.map((ach, index) => (
-              <article key={ach.id} className="p-6 space-y-2">
+              <article key={ach.id} className="motion-row p-6 space-y-2">
                 <div className="flex items-center justify-between gap-4 font-mono text-[12px] text-[var(--text-muted)]">
                   <span className="tabular-nums">
                     {String(index + 2).padStart(2, '0')} · {lang === 'en' ? ach.badgeTextEn : ach.badgeText}
@@ -140,11 +140,11 @@ export default function AchievementsSection() {
           aria-modal="true"
           aria-label={lang === 'en' ? lightboxItem.titleEn : lightboxItem.title}
           onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl overflow-hidden rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-[var(--shadow-float)]"
+            className="modal-pop w-full max-w-3xl overflow-hidden rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-[var(--shadow-float)]"
           >
             <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] px-5 py-3">
               <span className="truncate font-mono text-[12px] tabular-nums text-[var(--text-secondary)]">

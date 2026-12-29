@@ -43,11 +43,11 @@ export default function StatsSection() {
       className="border-b border-[var(--border-hairline)] bg-[var(--bg-section-alt)] py-12"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div data-reveal className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
+        <div data-reveal-group className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
           {METRICS.map((metric, idx) => (
             <div
               key={metric.label}
-              className="space-y-1 border-l border-[var(--border-hairline)] pl-4"
+              className="group space-y-1 border-l border-[var(--border-hairline)] pl-4 transition-[border-color,transform] duration-300 ease-[var(--ease-out)] hover:border-[var(--accent)] hover:translate-x-0.5"
             >
               <div
                 className={`font-mono text-[28px] sm:text-[32px] font-medium leading-none tabular-nums tracking-[-0.02em] ${

@@ -37,14 +37,14 @@ export default function SkillsSection() {
         {/* Asymmetric 12-col split: structured domains left, categorized tech inventory right */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: 4 structured capability tracks (no subjective percentage bars) */}
-          <div data-reveal data-delay="1" className="lg:col-span-7 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          <div data-reveal-group className="lg:col-span-7 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
             {SKILL_DOMAINS.map((domain) => (
               <div
                 key={domain.id}
-                className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6"
+                className="motion-row group grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:gap-6"
               >
                 <div className="sm:col-span-2">
-                  <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)]">
+                  <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)] transition-colors duration-250 group-hover:text-[var(--accent)]">
                     {domain.index}
                   </span>
                 </div>
@@ -88,9 +88,9 @@ export default function SkillsSection() {
                         {items.map((item) => (
                           <div
                             key={item.name}
-                            className="flex h-10 items-center gap-1.5 sm:gap-2 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 sm:px-3"
+                            className="group flex h-10 items-center gap-1.5 sm:gap-2 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-2.5 sm:px-3 transition-[transform,border-color,background-color] duration-250 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-raised)]/40"
                           >
-                            <span className="flex h-4 w-4 shrink-0 items-center justify-center">
+                            <span className="flex h-4 w-4 shrink-0 items-center justify-center transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-110">
                               <img
                                 src={item.logo}
                                 alt=""

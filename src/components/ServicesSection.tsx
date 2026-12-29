@@ -45,27 +45,29 @@ export default function ServicesSection() {
             <div className="pt-2">
               <Link
                 href="#contact"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
+                className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
               >
                 <span>{t('Diskusikan kebutuhan proyek', 'Discuss your project')}</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-250 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           {/* Right 2x2 capability grid */}
-          <div data-reveal data-delay="1" className="lg:col-span-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div data-reveal-group className="lg:col-span-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {SERVICES_DATA.map((service) => (
               <div
                 key={service.num}
-                className="surface-card flex flex-col justify-between p-6"
+                className="surface-card motion-card group flex flex-col justify-between p-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)]">
+                    <span className="font-mono text-[12px] tabular-nums text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]">
                       {service.num}
                     </span>
-                    <ServiceIcon name={service.iconName} />
+                    <span className="transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-110">
+                      <ServiceIcon name={service.iconName} />
+                    </span>
                   </div>
 
                   <div className="space-y-1.5">
@@ -85,10 +87,10 @@ export default function ServicesSection() {
                 <div className="mt-6 border-t border-[var(--border-hairline)] pt-4">
                   <Link
                     href="#contact"
-                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
+                    className="group/link inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
                   >
                     <span>{t('Ajukan pertanyaan', 'Ask a question')}</span>
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-250 ease-[var(--ease-out)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
               </div>

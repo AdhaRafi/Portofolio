@@ -59,10 +59,10 @@ export default function ContactSection() {
                 href="https://github.com/AdhaRafi"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-4 px-4 py-4 transition-colors duration-150 hover:bg-[var(--bg-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] rounded-t-[12px]"
+                className="group flex items-center justify-between gap-4 px-4 py-4 transition-colors duration-200 hover:bg-[var(--bg-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)] rounded-t-[12px]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <GithubIcon className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                  <GithubIcon className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]" />
                   <div className="min-w-0">
                     <p className="text-[14px] font-medium text-[var(--text-primary)]">GitHub</p>
                     <p className="truncate font-mono text-[12px] text-[var(--text-muted)]">
@@ -71,7 +71,7 @@ export default function ContactSection() {
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                  className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-[transform,color] duration-250 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
@@ -81,10 +81,10 @@ export default function ContactSection() {
                 href="https://www.instagram.com/rafiiwow_"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-4 px-4 py-4 transition-colors duration-150 hover:bg-[var(--bg-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+                className="group flex items-center justify-between gap-4 px-4 py-4 transition-colors duration-200 hover:bg-[var(--bg-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <InstagramIcon className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                  <InstagramIcon className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]" />
                   <div className="min-w-0">
                     <p className="text-[14px] font-medium text-[var(--text-primary)]">
                       Instagram
@@ -95,7 +95,7 @@ export default function ContactSection() {
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                  className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-[transform,color] duration-250 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />

@@ -44,14 +44,14 @@ export default function ExperienceSection() {
               </h3>
             </div>
 
-            <ol className="divide-y divide-[var(--border-hairline)]">
+            <ol data-reveal-group className="divide-y divide-[var(--border-hairline)]">
               {EDUCATION_DATA.map((item, idx) => (
                 <li
                   key={`${item.year}-${item.org}`}
-                  className="py-6 first:pt-2 last:pb-0 space-y-2"
+                  className="motion-row group py-6 first:pt-2 last:pb-0 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-4 font-mono text-[12px] tabular-nums">
-                    <span className={idx === 0 ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'}>
+                    <span className={idx === 0 ? 'text-[var(--accent)]' : 'text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]'}>
                       {lang === 'en' ? item.yearEn : item.year}
                     </span>
                     <span className="text-[var(--text-muted)]">
@@ -85,14 +85,14 @@ export default function ExperienceSection() {
               </h3>
             </div>
 
-            <ol className="divide-y divide-[var(--border-hairline)]">
+            <ol data-reveal-group className="divide-y divide-[var(--border-hairline)]">
               {EXPERIENCE_DATA.map((item, idx) => (
                 <li
                   key={`${item.year}-${item.title}`}
-                  className="py-6 first:pt-2 last:pb-0 space-y-2"
+                  className="motion-row group py-6 first:pt-2 last:pb-0 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-4 font-mono text-[12px] tabular-nums">
-                    <span className={idx === 0 ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'}>
+                    <span className={idx === 0 ? 'text-[var(--accent)]' : 'text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]'}>
                       {lang === 'en' ? item.yearEn : item.year}
                     </span>
                     <span className="text-[var(--text-muted)]">

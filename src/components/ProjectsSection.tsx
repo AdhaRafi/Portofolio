@@ -68,9 +68,9 @@ export default function ProjectsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(item.key)}
-                  className={`h-8 cursor-pointer rounded-[6px] px-3 text-[13px] transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                  className={`h-9 sm:h-8 cursor-pointer rounded-[6px] px-3 text-[13px] transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                     active
-                      ? 'bg-[var(--bg-raised)] font-medium text-[var(--text-primary)]'
+                      ? 'bg-[var(--bg-raised)] font-medium text-[var(--text-primary)] shadow-xs'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -82,12 +82,21 @@ export default function ProjectsSection() {
         </div>
 
         {/* 3-Column ProjectCard Grid displaying real captured Home & Dashboard screenshots */}
-        <div data-reveal data-delay="1" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => {
+        <div
+          data-reveal-group
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {visibleProjects.map((project, idx) => {
             const badge = lang === 'en' ? project.categoryBadgeEn : project.categoryBadge;
             return (
               <ProjectCard
-                key={project.id}
+                key={`${filter}-${project.id}`}
+                style={
+                  filter !== 'all'
+                    ? { animationDelay: `${Math.min(idx, 8) * 40}ms` }
+                    : undefined
+                }
+                className={filter !== 'all' ? 'filter-settle' : undefined}
                 title={lang === 'en' ? project.titleEn : project.title}
                 description={lang === 'en' ? project.descEn : project.desc}
                 meta={

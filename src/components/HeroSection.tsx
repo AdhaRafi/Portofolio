@@ -506,14 +506,14 @@ export default function HeroSection() {
             </div>
 
             {/* Exact Polar-Orbit 3D Glass Bubble Cluster (Crystal White in Light, Smoked Obsidian in Dark) */}
-            <div className="relative h-[164px] w-[176px] shrink-0">
+            <div className="relative h-[164px] w-[176px] shrink-0 enter-rise-d2">
               <a
                 href="https://github.com/AdhaRafi"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Adha Rafi"
-                style={{ left: '22px', top: '108px' }}
-                className="studio-orb absolute inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:scale-[1.07] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                style={{ left: '22px', top: '108px', animationDelay: '-0.4s' }}
+                className="studio-orb orb-breathe absolute inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:scale-[1.07] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <GithubIcon className="h-4 w-4" />
               </a>
@@ -523,8 +523,8 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Adha Rafi"
-                style={{ left: '27px', top: '54px' }}
-                className="studio-orb absolute inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:scale-[1.07] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                style={{ left: '27px', top: '54px', animationDelay: '-1.9s' }}
+                className="studio-orb orb-breathe absolute inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:scale-[1.07] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
@@ -532,20 +532,20 @@ export default function HeroSection() {
               <Link
                 href="#portfolio"
                 aria-label="Lihat semua proyek"
-                style={{ left: '65px', top: '14px' }}
-                className="studio-orb absolute inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:scale-[1.07] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                style={{ left: '65px', top: '14px', animationDelay: '-3.4s' }}
+                className="studio-orb orb-breathe absolute inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:scale-[1.07] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <FolderGit2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
 
-              <div style={{ left: '119px', top: '5px' }} className="absolute">
+              <div style={{ left: '119px', top: '5px', animationDelay: '-4.9s' }} className="orb-breathe absolute">
                 <ThemeToggle className="studio-orb !h-10 !w-10 !rounded-full !border-black/18 !text-[var(--text-primary)] dark:!border-white/18 dark:!text-[#e4e4e7] transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:scale-[1.07]" />
               </div>
 
               <Link
                 href="#contact"
-                style={{ left: '72px', top: '56px' }}
-                className="studio-orb-lg group absolute inline-flex h-[104px] w-[104px] flex-col items-center justify-center rounded-full p-3 text-center text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:scale-[1.04] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                style={{ left: '72px', top: '56px', animationDelay: '-2.6s' }}
+                className="studio-orb-lg orb-breathe group absolute inline-flex h-[104px] w-[104px] flex-col items-center justify-center rounded-full p-3 text-center text-[var(--text-primary)] transition-[transform,border-color,box-shadow,background] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:scale-[1.04] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <span className="text-[14px] font-normal leading-[1.18] tracking-[-0.015em]">
                   {t('Hubungi', 'Contact')}
@@ -564,7 +564,7 @@ export default function HeroSection() {
         </div>
 
         {/* Sculpted Editorial Display Name (Inter Tight: tall upright Light line 1 + bold slanted Italic line 2) */}
-        <div className="pointer-events-none absolute inset-x-0 top-[33vh] z-20 px-6 sm:px-10 lg:top-auto lg:bottom-[70px] lg:left-[18%] xl:left-[21%] lg:right-auto lg:px-0">
+        <div className="pointer-events-none absolute inset-x-0 top-[33vh] z-20 px-6 sm:px-10 lg:top-auto lg:bottom-[70px] lg:left-[18%] xl:left-[21%] lg:right-auto lg:px-0 enter-rise">
           <h1 className="font-display-name leading-[0.86] text-[#09090b] drop-shadow-[0_2px_18px_rgba(255,255,255,0.9)] dark:text-white dark:drop-shadow-[0_14px_40px_rgba(0,0,0,0.6)]">
             <span className="block font-light not-italic tracking-[-0.04em] text-[44px] pl-8 sm:pl-20 sm:text-[74px] lg:pl-28 lg:text-[86px] xl:pl-36 xl:text-[98px]">
               Adha
@@ -636,15 +636,15 @@ export default function HeroSection() {
                 )}
               </p>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div data-reveal-group className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {PROFILE_FACTS.map((fact) => {
                   const Icon = fact.icon;
                   return (
                     <div
                       key={fact.label}
-                      className="surface-card flex items-start gap-3 p-4"
+                      className="surface-card motion-card group flex items-start gap-3 p-4"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-[var(--text-muted)]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-[var(--text-muted)] transition-colors duration-250 group-hover:text-[var(--accent)]">
                         <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">

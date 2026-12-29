@@ -17,10 +17,10 @@ export default function SmoothScroll() {
       void import('lenis').then(({ default: Lenis }) => {
         if (cancelled) return;
         const lenis = new Lenis({
-          lerp: 0.085,
+          lerp: 0.08,
           duration: 1.15,
           smoothWheel: true,
-          wheelMultiplier: 0.95,
+          wheelMultiplier: 0.92,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
 
@@ -68,45 +68,53 @@ export default function SmoothScroll() {
       });
     }
 
-    // 2. Single lightweight IntersectionObserver for GPU-only scroll reveals
-    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    document.documentElement.classList.add('reveal-ready');
+    // 2. Single lightweight IntersectionObserver scoped strictly to below-fold elements
+    // (avoids global <html> class toggle & full-document style invalidation on mobile)
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-group]')
+    );
 
     const vh = window.innerHeight;
-    elements.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.94) {
-        el.dataset.revealed = 'true';
+    const belowFold: HTMLElement[] = [];
+    for (const el of elements) {
+      if (el.getBoundingClientRect().top >= vh * 0.92) {
+        belowFold.push(el);
       }
-    });
+    }
+
+    for (const el of belowFold) {
+      el.classList.add('reveal-pending');
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const el = entry.target as HTMLElement;
-            el.dataset.revealed = 'true';
+            el.classList.remove('reveal-pending');
+            el.classList.add('reveal-in');
             observer.unobserve(el);
           }
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -6% 0px',
+        threshold: 0.01,
+        rootMargin: '0px 0px -24px 0px',
       }
     );
 
-    elements.forEach((el) => {
-      if (el.dataset.revealed !== 'true') {
-        observer.observe(el);
-      }
-    });
+    for (const el of belowFold) {
+      observer.observe(el);
+    }
 
     return () => {
       cancelled = true;
       cleanupLenis?.();
       observer.disconnect();
-      document.documentElement.classList.remove('lenis-active', 'reveal-ready');
+      for (const el of belowFold) {
+        el.classList.remove('reveal-pending', 'reveal-in');
+      }
+      document.documentElement.classList.remove('lenis-active');
     };
   }, []);
 

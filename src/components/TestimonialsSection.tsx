@@ -223,7 +223,7 @@ export default function TestimonialsSection() {
                       type="button"
                       onClick={() => setRating(star)}
                       aria-label={t(`Beri ${star} dari 5 bintang`, `Rate ${star} out of 5 stars`)}
-                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] transition-colors duration-150 hover:bg-[var(--bg-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      className="flex h-9 w-9 sm:h-8 sm:w-8 cursor-pointer items-center justify-center rounded-[6px] transition-[background-color,transform] duration-150 ease-[var(--ease-spring)] hover:scale-110 hover:bg-[var(--bg-raised)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
                       <Star
                         className={`h-4 w-4 ${
@@ -285,7 +285,7 @@ export default function TestimonialsSection() {
                         key={preset.id}
                         type="button"
                         onClick={() => setRole(label)}
-                        className={`h-7 cursor-pointer rounded-[6px] border px-3 text-[12px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                        className={`h-8 sm:h-7 cursor-pointer rounded-[6px] border px-3 text-[12px] transition-[background-color,border-color,color,transform] duration-200 ease-[var(--ease-out)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                           role === label
                             ? 'border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--accent)]'
                             : 'border-[var(--border-hairline)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -344,11 +344,11 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Clean static testimonials feed */}
-          <div data-reveal data-delay="2" className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div data-reveal-group className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {testimonials.map((testi, idx) => (
               <article
                 key={testi.id || idx}
-                className="surface-card flex flex-col justify-between p-6"
+                className="surface-card motion-card flex flex-col justify-between p-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">

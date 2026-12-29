@@ -15,7 +15,6 @@ const FOOTER_LINKS = [
   { label: 'Layanan', labelEn: 'Services', href: '#services' },
   { label: 'Kontak', labelEn: 'Contact', href: '#contact' },
   { label: 'Pratinjau 3D', labelEn: '3D Preview', href: '/preview' },
-  { label: 'Admin', labelEn: 'Admin', href: '/admin' },
 ] as const;
 
 export default function Footer() {
@@ -196,7 +195,7 @@ export default function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
+                  className="py-1 transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
                 >
                   {lang === 'en' ? item.labelEn : item.label}
                 </Link>
@@ -204,10 +203,10 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={scrollToTop}
-                className="inline-flex cursor-pointer items-center gap-1 transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
+                className="group inline-flex cursor-pointer items-center gap-1 py-1 transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px]"
               >
                 <span>{t('Ke atas', 'Top')}</span>
-                <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden="true" />
               </button>
             </nav>
 

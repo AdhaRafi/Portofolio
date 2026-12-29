@@ -70,7 +70,7 @@ export default function ExtrasSection() {
               {LANGUAGES.map((item) => (
                 <div
                   key={item.code}
-                  className="flex items-center justify-between gap-4 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3"
+                  className="motion-row flex items-center justify-between gap-4 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3 hover:border-[var(--border-strong)]"
                 >
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-raised)] font-mono text-[12px] font-medium text-[var(--text-secondary)]">
@@ -107,10 +107,10 @@ export default function ExtrasSection() {
                 return (
                   <div
                     key={item.label}
-                    className="flex items-center gap-3 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3"
+                    className="motion-row group flex items-center gap-3 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3 hover:border-[var(--border-strong)]"
                   >
                     <Icon
-                      className="h-4 w-4 shrink-0 text-[var(--text-muted)]"
+                      className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
