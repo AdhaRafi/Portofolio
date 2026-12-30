@@ -442,7 +442,7 @@ export default function ExperienceSection() {
       className="relative scroll-mt-0 min-h-[300svh] sm:min-h-[330svh] lg:min-h-[360svh] border-b border-[var(--border-hairline)]"
     >
       {/* Pinned Full-Viewport Stage — alternates smoothly Right (01) -> Left (02) -> Right (03) -> Left (04) -> Right (05) -> Left (06) */}
-      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-x-clip pt-24 pb-20 sm:pt-28 sm:pb-24">
+      <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-x-clip pt-14 pb-28 sm:pt-16 sm:pb-28">
         <div className="mx-auto w-full max-w-6xl px-6 lg:px-8">
           {/* Compact Top Header + Live Stage Counter */}
           <div className="mb-7 sm:mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">

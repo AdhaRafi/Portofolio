@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <clipPath id="sq"><rect x="4" y="4" width="112" height="112" rx="26"/></clipPath>
+    <linearGradient id="cover" x1="16" y1="4" x2="104" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F3EE"/>
+      <stop offset="100%" stop-color="#DED6CB"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="4" y1="4" x2="24" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A6A4F"/>
+      <stop offset="100%" stop-color="#5C4330"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect x="4" y="4" width="112" height="112" fill="url(#cover)"/>
+    <rect x="4" y="4" width="19" height="112" fill="url(#spine)"/>
+    <rect x="103" y="14" width="13" height="22" rx="3" fill="#34C759"/>
+    <rect x="103" y="39" width="13" height="22" rx="3" fill="#0A84FF"/>
+    <rect x="103" y="64" width="13" height="22" rx="3" fill="#FF9F0A"/>
+    <rect x="103" y="89" width="13" height="20" rx="3" fill="#FF453A"/>
+    <circle cx="62" cy="46" r="15" fill="#7D7268"/>
+    <path d="M36 88 C36 72, 47 64, 62 64 C77 64, 88 72, 88 88 V92 H36 Z" fill="#7D7268"/>
+  </g>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5"/>
+</svg>

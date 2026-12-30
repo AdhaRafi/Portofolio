@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <clipPath id="sq"><rect x="4" y="4" width="112" height="112" rx="26"/></clipPath>
+    <linearGradient id="topRed" x1="60" y1="4" x2="60" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5247"/>
+      <stop offset="100%" stop-color="#D9271F"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="60" y1="38" x2="60" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEEF2"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect x="4" y="4" width="112" height="112" fill="url(#paper)"/>
+    <rect x="4" y="4" width="112" height="34" fill="url(#topRed)"/>
+    <text x="60" y="28" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">2026</text>
+    <text x="60" y="92" text-anchor="middle" fill="#18181B" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-2">26</text>
+  </g>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#000000" stroke-opacity="0.08" stroke-width="1.5"/>
+</svg>

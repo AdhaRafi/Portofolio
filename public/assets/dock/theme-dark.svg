@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="nightBg" x1="20" y1="4" x2="100" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="60%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F1021"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#nightBg)"/>
+  <path d="M76 74 A26 26 0 1 1 54 32 A21 21 0 1 0 76 74 Z" fill="#F8FAFC"/>
+  <circle cx="82" cy="37" r="3.5" fill="#FDE68A"/>
+  <circle cx="88" cy="52" r="2.2" fill="#E0E7FF"/>
+  <circle cx="71" cy="28" r="2" fill="#E0E7FF"/>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+</svg>
