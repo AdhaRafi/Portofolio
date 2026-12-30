@@ -268,7 +268,7 @@ export default function HeroSection() {
                       width={15}
                       height={15}
                       className={`h-[15px] w-[15px] object-contain ${
-                        mark.invert ? 'dark:invert' : 'grayscale dark:brightness-125'
+                        mark.invert ? 'dark:invert' : ''
                       }`}
                     />
                     <span className="text-[13px] font-medium tracking-[-0.015em]">
