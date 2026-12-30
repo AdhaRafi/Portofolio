@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-sans-face), "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-sans-face), "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
 /*
  * Studio Monochrome + Liquid-Glass Ember design system
  * Matched to editorial split-screen portfolio reference (Dribbble #27433577)
@@ -95,7 +100,7 @@ html.lenis-active {
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: var(--font-sans-face), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans-face), "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.55;
   overflow-x: hidden;
@@ -110,10 +115,14 @@ body {
   font-family: var(--font-script-face), "Caveat", cursive;
 }
 
-.font-mono,
+.font-mono {
+  font-family: var(--font-sans-face), "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
 code,
 pre {
-  font-family: var(--font-mono-face), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 ::selection {

@@ -624,7 +624,7 @@ export default function HeroSection() {
                 )}
               </h2>
               <p className="font-mono text-[12px] text-[var(--text-muted)]">
-                RafiKuy · 7.42°S 109.24°E
+                RafiKuy
               </p>
             </div>
 

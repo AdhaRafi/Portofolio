@@ -457,7 +457,7 @@ export default function AsciiFaceCanvas({
       }
 
       ctx.clearRect(0, 0, cssW, totalH);
-      ctx.font = `600 ${fontSize.toFixed(1)}px var(--font-mono-face), "JetBrains Mono", ui-monospace, monospace`;
+      ctx.font = `600 ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 

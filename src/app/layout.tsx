@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter_Tight, JetBrains_Mono, Caveat } from "next/font/google";
+import { Poppins, Inter_Tight, Caveat } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://portofolio-adharafi.vercel.app";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const poppins = Poppins({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal"],
   variable: "--font-sans-face",
   display: "swap",
@@ -25,12 +26,6 @@ const caveat = Caveat({
   variable: "--font-script-face",
   display: "swap",
   preload: false,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-face",
-  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -170,7 +165,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-theme="dark"
-      className={`${plusJakartaSans.variable} ${interTight.variable} ${caveat.variable} ${jetbrainsMono.variable} dark`}
+      className={`${poppins.variable} ${interTight.variable} ${caveat.variable} dark`}
       suppressHydrationWarning
     >
       <head>
