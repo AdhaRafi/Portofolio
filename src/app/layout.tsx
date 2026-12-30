@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     siteName: "Adha Rafi Nurfaiz — RafiKuy",
     title: "Adha Rafi Nurfaiz — Pengembang Web Fullstack & UI/UX",
     description:
-      "Portofolio Adha Rafi Nurfaiz: 9 proyek nyata GitHub meliputi Laravel, Next.js, React, 3D WebGL, Android AI, dan open source (101+ bintang GitHub).",
+      "Portofolio Adha Rafi Nurfaiz: 15 proyek nyata GitHub meliputi Rust desktop, Laravel, Next.js, React, 3D WebGL, game, Android AI, dan open source (107+ bintang GitHub).",
     images: [
       {
         url: "/assets/images/antigravity-banner.webp",

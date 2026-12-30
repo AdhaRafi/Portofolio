@@ -48,8 +48,8 @@ const HERO_WORKS = [
   {
     id: 'proj_antigravity_mcp',
     label: 'Antigravity MCP',
-    tag: 'Open Source · ★ 101',
-    tagEn: 'Open Source · ★ 101',
+    tag: 'Open Source · ★ 107',
+    tagEn: 'Open Source · ★ 107',
     count: '01',
     href: '#portfolio',
   },
@@ -119,8 +119,8 @@ const PROFILE_FACTS = [
     icon: FolderGit2,
     label: 'Open source',
     labelEn: 'Open source',
-    value: '101★ GitHub — Antigravity MCP',
-    valueEn: '101★ GitHub — Antigravity MCP',
+    value: '107★ GitHub — Antigravity MCP',
+    valueEn: '107★ GitHub — Antigravity MCP',
   },
 ];
 
@@ -399,7 +399,7 @@ export default function HeroSection() {
                     }}
                   />
                   <span className="absolute bottom-2 left-2 text-[9px] font-medium text-white">
-                    MCP · 101★
+                    MCP · 107★
                   </span>
                 </div>
               </div>

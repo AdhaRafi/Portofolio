@@ -1,22 +1,23 @@
 'use client';
 
+import { DEFAULT_PORTFOLIO_PROJECTS } from '@/data/projects';
 import { TECH_STACK_ITEMS } from '@/data/skills';
 import { useLang } from '@/lib/i18n';
 
 const METRICS = [
   {
-    value: '101',
+    value: '107+',
     label: 'Bintang GitHub',
     labelEn: 'GitHub stars',
     note: 'antigravity-mcp-starter-pack',
     noteEn: 'antigravity-mcp-starter-pack',
   },
   {
-    value: '9',
+    value: String(DEFAULT_PORTFOLIO_PROJECTS.length),
     label: 'Proyek unggulan',
     labelEn: 'Featured projects',
-    note: 'Web, 3D, mobile & open source',
-    noteEn: 'Web, 3D, mobile & open source',
+    note: 'Rust, web, 3D, mobile & open source',
+    noteEn: 'Rust, web, 3D, mobile & open source',
   },
   {
     value: String(TECH_STACK_ITEMS.length),

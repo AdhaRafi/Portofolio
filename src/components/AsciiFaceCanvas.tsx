@@ -62,6 +62,7 @@ interface AsciiCell {
   vx: number;
   vy: number;
   lum: number;
+  lightInk: number;
   darkCharIdx: number;
   lightCharIdx: number;
   darkR: number;
@@ -170,7 +171,7 @@ export default function AsciiFaceCanvas({
 
         const depth = (sinT + 1) * 0.5;
         const scale = 0.7 + depth * 0.34;
-        const minOpacity = node.tier === 'band' ? (isDarkTheme ? 0.36 : 0.52) : isDarkTheme ? 0.48 : 0.66;
+        const minOpacity = node.tier === 'band' ? (isDarkTheme ? 0.36 : 0.62) : isDarkTheme ? 0.48 : 0.74;
         const opacity = minOpacity + depth * (1 - minOpacity);
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
@@ -188,7 +189,7 @@ export default function AsciiFaceCanvas({
       const rect = container.getBoundingClientRect();
       cssW = Math.max(300, Math.min(480, Math.round(rect.width || 460)));
       faceH = Math.round(cssW * 1.18);
-      crownTopPad = Math.round(cssW * 0.205);
+      crownTopPad = Math.round(cssW * 0.24);
       totalH = faceH + crownTopPad;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -365,6 +366,27 @@ export default function AsciiFaceCanvas({
       const pHigh = headLums[Math.floor(headLums.length * 0.96)] ?? 0.76;
       const lumSpan = Math.max(0.2, pHigh - pLow);
 
+      // 5x5 local mean luminance to isolate facial features (eyes, glasses, nose, lips) cleanly in Light Mode
+      const localAvg = new Float32Array(cols * rows);
+      for (let y = 0; y < rows; y++) {
+        const y0 = Math.max(0, y - 2);
+        const y1 = Math.min(rows - 1, y + 2);
+        for (let x = 0; x < cols; x++) {
+          const x0 = Math.max(0, x - 2);
+          const x1 = Math.min(cols - 1, x + 2);
+          let sum = 0;
+          let cnt = 0;
+          for (let yy = y0; yy <= y1; yy++) {
+            const rowOff = yy * cols;
+            for (let xx = x0; xx <= x1; xx++) {
+              sum += lumGrid[rowOff + xx];
+              cnt++;
+            }
+          }
+          localAvg[y * cols + x] = sum / cnt;
+        }
+      }
+
       const nextCells: AsciiCell[] = [];
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
@@ -373,21 +395,35 @@ export default function AsciiFaceCanvas({
           if (alpha <= 0.08) continue;
 
           const centerL = lumGrid[idx];
-          const avgNeighbor =
-            x > 0 && x < cols - 1 && y > 0 && y < rows - 1
-              ? (lumGrid[idx - 1] +
-                  lumGrid[idx + 1] +
-                  lumGrid[idx - cols] +
-                  lumGrid[idx + cols]) *
-                0.25
-              : centerL;
+          const hasNeighbors = x > 0 && x < cols - 1 && y > 0 && y < rows - 1;
+          const avgNeighbor = hasNeighbors
+            ? (lumGrid[idx - 1] +
+                lumGrid[idx + 1] +
+                lumGrid[idx - cols] +
+                lumGrid[idx + cols]) *
+              0.25
+            : centerL;
           const sharpened = centerL + (centerL - avgNeighbor) * 0.24;
-          const sharpenedLight = centerL + (centerL - avgNeighbor) * 0.42;
 
           const stretched = Math.max(0, Math.min(1, (sharpened - pLow) / lumSpan));
-          const stretchedLight = Math.max(0, Math.min(1, (sharpenedLight - pLow) / lumSpan));
           const toned = 0.13 + Math.pow(stretched, 0.86) * 0.87;
-          const ink = 0.26 + Math.pow(1 - stretchedLight, 0.7) * 0.74;
+
+          // Light-mode portrait ink: gently equalize the bright window-lit right half of the photo,
+          // then apply strong local feature & edge ink so BOTH eyes, glasses, nose, and jaw stay crisp on light ground
+          const uPos = x / (cols - 1);
+          const vPos = y / (rows - 1);
+          const windowGlareComp = Math.max(0, (uPos - 0.34) * 0.28) * (vPos > 0.24 && vPos < 0.85 ? 1 : 0.45);
+          const rawStretched = Math.max(
+            0,
+            Math.min(1, (centerL - pLow) / lumSpan - windowGlareComp)
+          );
+          const localDark = Math.max(0, localAvg[idx] - centerL);
+          const gx = hasNeighbors ? lumGrid[idx + 1] - lumGrid[idx - 1] : 0;
+          const gy = hasNeighbors ? lumGrid[idx + cols] - lumGrid[idx - cols] : 0;
+          const edgeMag = Math.hypot(gx, gy);
+          const globalDark = Math.pow(1 - rawStretched, 0.72);
+          const featureInk = Math.min(0.72, localDark * 4.4 + edgeMag * 1.85);
+          const ink = Math.min(1, Math.max(0.28, globalDark * 0.74 + featureInk));
 
           const darkCharIdx = Math.min(
             ASCII_RAMP.length - 1,
@@ -395,7 +431,7 @@ export default function AsciiFaceCanvas({
           );
           const lightCharIdx = Math.min(
             ASCII_RAMP.length - 1,
-            Math.max(3, Math.round(ink * (ASCII_RAMP.length - 1)))
+            Math.max(5, Math.round(ink * (ASCII_RAMP.length - 1)))
           );
 
           const rRaw = data[idx * 4];
@@ -407,10 +443,11 @@ export default function AsciiFaceCanvas({
           const darkG = Math.min(255, Math.round(monoDark * 0.8 + gRaw * 0.2));
           const darkB = Math.min(255, Math.round(monoDark * 0.8 + bRaw * 0.2));
 
-          const monoLight = Math.round(86 - ink * 78);
-          const lightR = Math.max(6, Math.min(92, monoLight));
-          const lightG = Math.max(6, Math.min(94, monoLight));
-          const lightB = Math.max(9, Math.min(102, monoLight + 4));
+          // Deep crisp obsidian-to-charcoal ink so no facial region fades into pale gray
+          const monoLight = Math.round(78 - Math.pow(ink, 0.82) * 72);
+          const lightR = Math.max(5, Math.min(76, monoLight));
+          const lightG = Math.max(5, Math.min(78, monoLight));
+          const lightB = Math.max(8, Math.min(84, monoLight + 4));
 
           nextCells.push({
             hx: (x + 0.5) * cellW,
@@ -420,6 +457,7 @@ export default function AsciiFaceCanvas({
             vx: 0,
             vy: 0,
             lum: toned,
+            lightInk: ink,
             darkCharIdx,
             lightCharIdx,
             darkR,
@@ -457,7 +495,8 @@ export default function AsciiFaceCanvas({
       }
 
       ctx.clearRect(0, 0, cssW, totalH);
-      ctx.font = `600 ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+      const fontWeight = isDarkTheme ? 600 : 700;
+      ctx.font = `${fontWeight} ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -527,7 +566,7 @@ export default function AsciiFaceCanvas({
 
         const alpha = isDarkTheme
           ? Math.min(1, c.alpha * (0.4 + c.lum * 0.6 + energy * 0.25))
-          : Math.min(1, c.alpha * (0.64 + (1 - c.lum * 0.45) * 0.36 + energy * 0.2));
+          : Math.min(1, c.alpha * (0.74 + c.lightInk * 0.26 + energy * 0.2));
         ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
         ctx.fillText(glyph, c.hx + c.ox, c.hy + c.oy);
       }
@@ -708,7 +747,7 @@ export default function AsciiFaceCanvas({
             >
               <div
                 title={node.name}
-                className={`flex items-center justify-center border border-black/14 bg-white shadow-[0_6px_18px_rgba(9,9,11,0.14)] backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:border-[var(--accent)] hover:scale-115 dark:border-white/16 dark:bg-[#16161c]/90 dark:shadow-[0_10px_24px_rgba(0,0,0,0.68)] ${boxSize}`}
+                className={`flex items-center justify-center border border-black/20 bg-white shadow-[0_6px_18px_rgba(9,9,11,0.18)] ring-1 ring-black/[0.04] backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:border-[var(--accent)] hover:scale-115 dark:border-white/16 dark:bg-[#16161c]/90 dark:ring-0 dark:shadow-[0_10px_24px_rgba(0,0,0,0.68)] ${boxSize}`}
               >
                 <img
                   src={node.logo}

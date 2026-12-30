@@ -48,8 +48,8 @@ export default function ProjectsSection() {
             </h2>
             <p className="text-[15px] leading-[1.6] text-[var(--text-secondary)]">
               {t(
-                'Repositori nyata meliputi open source, aplikasi web fullstack, 3D interaktif, hingga aplikasi Android dan AI',
-                'Real repositories spanning open source, fullstack web platforms, interactive 3D apps, and Android AI tools'
+                'Repositori nyata meliputi aplikasi desktop Rust, open source, web fullstack, game 3D & pixel art, hingga aplikasi Android AI',
+                'Real repositories spanning Rust desktop apps, open source, fullstack web platforms, 3D & pixel games, and Android AI tools'
               )}
             </p>
           </div>
@@ -61,6 +61,10 @@ export default function ProjectsSection() {
           >
             {FILTERS.map((item) => {
               const active = filter === item.key;
+              const count =
+                item.key === 'all'
+                  ? DEFAULT_PORTFOLIO_PROJECTS.length
+                  : DEFAULT_PORTFOLIO_PROJECTS.filter((p) => p.category === item.key).length;
               return (
                 <button
                   key={item.key}
@@ -68,13 +72,20 @@ export default function ProjectsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(item.key)}
-                  className={`h-9 sm:h-8 cursor-pointer rounded-[6px] px-3 text-[13px] transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                  className={`inline-flex h-9 sm:h-8 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-[13px] transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                     active
                       ? 'bg-[var(--bg-raised)] font-medium text-[var(--text-primary)] shadow-xs'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {lang === 'en' ? item.labelEn : item.label}
+                  <span>{lang === 'en' ? item.labelEn : item.label}</span>
+                  <span
+                    className={`font-mono text-[11px] tabular-nums ${
+                      active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}

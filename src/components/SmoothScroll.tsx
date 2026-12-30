@@ -55,13 +55,22 @@ export default function SmoothScroll() {
           lenis.scrollTo(0, { duration: 1.15 });
         };
 
+        const onScrollTo = (event: Event) => {
+          const top = (event as CustomEvent<{ top?: number }>).detail?.top;
+          if (typeof top === 'number') {
+            lenis.scrollTo(top, { duration: 1.05 });
+          }
+        };
+
         document.addEventListener('click', onDocumentClick);
         window.addEventListener('smooth-scroll-top', onScrollTop);
+        window.addEventListener('smooth-scroll-to', onScrollTo);
 
         cleanupLenis = () => {
           cancelAnimationFrame(rafId);
           document.removeEventListener('click', onDocumentClick);
           window.removeEventListener('smooth-scroll-top', onScrollTop);
+          window.removeEventListener('smooth-scroll-to', onScrollTo);
           document.documentElement.classList.remove('lenis-active');
           lenis.destroy();
         };
