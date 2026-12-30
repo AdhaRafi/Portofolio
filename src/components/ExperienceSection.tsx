@@ -185,17 +185,17 @@ export default function ExperienceSection() {
         initialized = true;
       } else {
         const diff = targetP - smoothP;
-        if (Math.abs(diff) < 0.0012) {
+        if (Math.abs(diff) < 0.0015) {
           smoothP = targetP;
         } else {
-          // Smooth GSAP-like scrub damping
-          smoothP += diff * 0.12;
+          // Crisp single-layer scrub damping (stays silky without fighting Lenis)
+          smoothP += diff * 0.26;
         }
       }
 
       applyVisuals(smoothP);
 
-      if (Math.abs(targetP - smoothP) >= 0.0012) {
+      if (Math.abs(targetP - smoothP) >= 0.0015) {
         rafId = requestAnimationFrame(tick);
       }
     };
@@ -439,7 +439,7 @@ export default function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative scroll-mt-0 min-h-[380svh] sm:min-h-[420svh] lg:min-h-[460svh] border-b border-[var(--border-hairline)]"
+      className="relative scroll-mt-0 min-h-[300svh] sm:min-h-[330svh] lg:min-h-[360svh] border-b border-[var(--border-hairline)]"
     >
       {/* Pinned Full-Viewport Stage — alternates smoothly Right (01) -> Left (02) -> Right (03) -> Left (04) -> Right (05) -> Left (06) */}
       <div className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-x-clip pt-24 pb-20 sm:pt-28 sm:pb-24">

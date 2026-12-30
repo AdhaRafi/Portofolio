@@ -102,7 +102,8 @@ export default function AsciiFaceCanvas({
     let cancelled = false;
     let rafId = 0;
     let resizeRaf = 0;
-    let isVisible = true;
+    let isVisible = false;
+    let canvasDirty = true;
     let cells: AsciiCell[] = [];
     let cssW = 460;
     let faceH = 540;
@@ -473,6 +474,7 @@ export default function AsciiFaceCanvas({
       }
 
       cells = nextCells;
+      canvasDirty = true;
       updateCrownPositions(crownAngle);
       setReady(true);
     };
@@ -494,85 +496,93 @@ export default function AsciiFaceCanvas({
         updateCrownPositions(crownAngle);
       }
 
-      ctx.clearRect(0, 0, cssW, totalH);
-      const fontWeight = isDarkTheme ? 600 : 700;
-      ctx.font = `${fontWeight} ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      // Skip expensive 4,500-cell fillText redraws when face is idle (crown CSS transforms still run at 60/120fps)
+      if (canvasDirty || pointer.active) {
+        ctx.clearRect(0, 0, cssW, totalH);
+        const fontWeight = isDarkTheme ? 600 : 700;
+        ctx.font = `${fontWeight} ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
 
-      const radius = Math.min(136, cssW * 0.29);
-      const radiusSq = radius * radius;
-      const spring = 0.088;
-      const damping = 0.8;
-      const tSec = time * 0.001;
+        const radius = Math.min(136, cssW * 0.29);
+        const radiusSq = radius * radius;
+        const spring = 0.088;
+        const damping = 0.8;
+        const tSec = time * 0.001;
 
-      const accentR = isDarkTheme ? 249 : 200;
-      const accentG = isDarkTheme ? 115 : 62;
-      const accentB = isDarkTheme ? 22 : 9;
+        const accentR = isDarkTheme ? 249 : 200;
+        const accentG = isDarkTheme ? 115 : 62;
+        const accentB = isDarkTheme ? 22 : 9;
 
-      for (let i = 0; i < cells.length; i++) {
-        const c = cells[i];
-        let energy = 0;
+        let anyMoving = false;
 
-        if (!reducedMotion) {
-          if (pointer.active) {
-            const dx = c.hx + c.ox - pointer.x;
-            const dy = c.hy + c.oy - pointer.y;
-            const distSq = dx * dx + dy * dy;
+        for (let i = 0; i < cells.length; i++) {
+          const c = cells[i];
+          let energy = 0;
 
-            if (distSq < radiusSq && distSq > 0.01) {
-              const dist = Math.sqrt(distSq);
-              const falloff = 1 - dist / radius;
-              const push = falloff * falloff * 5.0;
-              c.vx += (dx / dist) * push + pointer.vx * falloff * 0.18;
-              c.vy += (dy / dist) * push + pointer.vy * falloff * 0.18;
-              energy = falloff;
+          if (!reducedMotion) {
+            if (pointer.active) {
+              const dx = c.hx + c.ox - pointer.x;
+              const dy = c.hy + c.oy - pointer.y;
+              const distSq = dx * dx + dy * dy;
+
+              if (distSq < radiusSq && distSq > 0.01) {
+                const dist = Math.sqrt(distSq);
+                const falloff = 1 - dist / radius;
+                const push = falloff * falloff * 5.0;
+                c.vx += (dx / dist) * push + pointer.vx * falloff * 0.18;
+                c.vy += (dy / dist) * push + pointer.vy * falloff * 0.18;
+                energy = falloff;
+              }
             }
+
+            c.vx += -c.ox * spring;
+            c.vy += -c.oy * spring;
+            c.vx *= damping;
+            c.vy *= damping;
+            c.ox += c.vx;
+            c.oy += c.vy;
+
+            const disp = Math.hypot(c.ox, c.oy);
+            if (disp <= 0.04 && Math.abs(c.vx) <= 0.02 && Math.abs(c.vy) <= 0.02) {
+              c.ox = 0;
+              c.oy = 0;
+              c.vx = 0;
+              c.vy = 0;
+            } else {
+              anyMoving = true;
+            }
+
+            energy = Math.min(1, Math.max(energy, disp / 18));
           }
 
-          c.vx += -c.ox * spring;
-          c.vy += -c.oy * spring;
-          c.vx *= damping;
-          c.vy *= damping;
-          c.ox += c.vx;
-          c.oy += c.vy;
-
-          const disp = Math.hypot(c.ox, c.oy);
-          if (disp <= 0.04 && Math.abs(c.vx) <= 0.02 && Math.abs(c.vy) <= 0.02) {
-            c.ox = 0;
-            c.oy = 0;
-            c.vx = 0;
-            c.vy = 0;
+          let glyph = ASCII_RAMP[isDarkTheme ? c.darkCharIdx : c.lightCharIdx];
+          if (!reducedMotion && energy > 0.18) {
+            const shift = Math.floor(tSec * 16 + c.seed * 14 + energy * 10) % SCRAMBLE_CHARS.length;
+            glyph = SCRAMBLE_CHARS[shift];
           }
 
-          energy = Math.min(1, Math.max(energy, disp / 18));
+          let r = isDarkTheme ? c.darkR : c.lightR;
+          let g = isDarkTheme ? c.darkG : c.lightG;
+          let b = isDarkTheme ? c.darkB : c.lightB;
+          if (energy > 0.06) {
+            const mix = Math.min(0.88, energy * 0.9);
+            r = Math.round(r + (accentR - r) * mix);
+            g = Math.round(g + (accentG - g) * mix);
+            b = Math.round(b + (accentB - b) * mix);
+          }
+
+          const alpha = isDarkTheme
+            ? Math.min(1, c.alpha * (0.4 + c.lum * 0.6 + energy * 0.25))
+            : Math.min(1, c.alpha * (0.74 + c.lightInk * 0.26 + energy * 0.2));
+          ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
+          ctx.fillText(glyph, c.hx + c.ox, c.hy + c.oy);
         }
 
-        let glyph = ASCII_RAMP[isDarkTheme ? c.darkCharIdx : c.lightCharIdx];
-        if (!reducedMotion && energy > 0.18) {
-          const shift = Math.floor(tSec * 16 + c.seed * 14 + energy * 10) % SCRAMBLE_CHARS.length;
-          glyph = SCRAMBLE_CHARS[shift];
-        }
-
-        let r = isDarkTheme ? c.darkR : c.lightR;
-        let g = isDarkTheme ? c.darkG : c.lightG;
-        let b = isDarkTheme ? c.darkB : c.lightB;
-        if (energy > 0.06) {
-          const mix = Math.min(0.88, energy * 0.9);
-          r = Math.round(r + (accentR - r) * mix);
-          g = Math.round(g + (accentG - g) * mix);
-          b = Math.round(b + (accentB - b) * mix);
-        }
-
-        const alpha = isDarkTheme
-          ? Math.min(1, c.alpha * (0.4 + c.lum * 0.6 + energy * 0.25))
-          : Math.min(1, c.alpha * (0.74 + c.lightInk * 0.26 + energy * 0.2));
-        ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
-        ctx.fillText(glyph, c.hx + c.ox, c.hy + c.oy);
+        canvasDirty = anyMoving;
+        pointer.vx *= 0.72;
+        pointer.vy *= 0.72;
       }
-
-      pointer.vx *= 0.72;
-      pointer.vy *= 0.72;
 
       if (!reducedMotion && isVisible) {
         rafId = requestAnimationFrame(renderFrame);
@@ -603,6 +613,7 @@ export default function AsciiFaceCanvas({
       pointer.lastX = nx;
       pointer.lastY = ny;
       pointer.active = true;
+      canvasDirty = true;
       ensureLoop();
     };
 
@@ -614,6 +625,7 @@ export default function AsciiFaceCanvas({
       pointer.active = false;
       pointer.vx = 0;
       pointer.vy = 0;
+      canvasDirty = true;
       ensureLoop();
     };
 
@@ -638,6 +650,7 @@ export default function AsciiFaceCanvas({
       const nextDark = readThemeIsDark();
       if (nextDark !== isDarkTheme) {
         isDarkTheme = nextDark;
+        canvasDirty = true;
         if (cells.length > 0 && isVisible && !rafId) {
           renderFrame(performance.now());
         }
@@ -682,7 +695,7 @@ export default function AsciiFaceCanvas({
           rafId = 0;
         }
       },
-      { rootMargin: '420px 0px', threshold: 0.01 }
+      { rootMargin: '120px 0px', threshold: 0.01 }
     );
     visibilityObserver.observe(container);
 
@@ -747,7 +760,7 @@ export default function AsciiFaceCanvas({
             >
               <div
                 title={node.name}
-                className={`flex items-center justify-center border border-black/20 bg-white shadow-[0_6px_18px_rgba(9,9,11,0.18)] ring-1 ring-black/[0.04] backdrop-blur-md transition-[border-color,transform,box-shadow] duration-200 hover:border-[var(--accent)] hover:scale-115 dark:border-white/16 dark:bg-[#16161c]/90 dark:ring-0 dark:shadow-[0_10px_24px_rgba(0,0,0,0.68)] ${boxSize}`}
+                className={`flex items-center justify-center border border-black/20 bg-white shadow-[0_6px_18px_rgba(9,9,11,0.18)] ring-1 ring-black/[0.04] transition-[border-color,transform,box-shadow] duration-200 hover:border-[var(--accent)] hover:scale-115 dark:border-white/16 dark:bg-[#16161c]/95 dark:ring-0 dark:shadow-[0_10px_24px_rgba(0,0,0,0.68)] ${boxSize}`}
               >
                 <img
                   src={node.logo}

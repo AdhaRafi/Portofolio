@@ -17,10 +17,9 @@ export default function SmoothScroll() {
       void import('lenis').then(({ default: Lenis }) => {
         if (cancelled) return;
         const lenis = new Lenis({
-          lerp: 0.08,
-          duration: 1.15,
+          lerp: 0.2,
           smoothWheel: true,
-          wheelMultiplier: 0.92,
+          wheelMultiplier: 1.2,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
 

@@ -145,8 +145,8 @@ pre {
     rgba(255, 255, 255, 0.86) 0%,
     rgba(247, 248, 250, 0.72) 100%
   );
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid rgba(9, 9, 11, 0.11);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
@@ -187,7 +187,7 @@ pre {
   opacity: 1;
 }
 
-/* Progressive Multi-Layer Bottom Viewport Glass Blur (aakashmehra.com scroll edge veil) */
+/* Single-Pass GPU Progressive Bottom Viewport Glass Blur (lightweight aakashmehra.com scroll edge veil) */
 .bottom-glass-layer,
 .bottom-glass-tint {
   position: absolute;
@@ -195,39 +195,23 @@ pre {
   pointer-events: none;
 }
 
-.bottom-glass-l1 {
-  -webkit-backdrop-filter: blur(1px);
-  backdrop-filter: blur(1px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 44%, transparent 66%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 44%, transparent 66%);
-}
-
-.bottom-glass-l2 {
-  -webkit-backdrop-filter: blur(2.5px);
-  backdrop-filter: blur(2.5px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 18%, black 42%, black 64%, transparent 86%);
-  mask-image: linear-gradient(to bottom, transparent 18%, black 42%, black 64%, transparent 86%);
-}
-
-.bottom-glass-l3 {
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 36%, black 60%, black 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 36%, black 60%, black 82%, transparent 100%);
-}
-
-.bottom-glass-l4 {
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 54%, black 78%, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 54%, black 78%, black 100%);
-}
-
-.bottom-glass-l5 {
-  -webkit-backdrop-filter: blur(15px);
-  backdrop-filter: blur(15px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 72%, black 96%, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 72%, black 96%, black 100%);
+.bottom-glass-blur {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 38%,
+    black 82%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 38%,
+    black 82%,
+    black 100%
+  );
 }
 
 .bottom-glass-tint {

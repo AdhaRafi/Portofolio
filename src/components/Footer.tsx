@@ -51,16 +51,21 @@ export default function Footer() {
     }
 
     let rafId = 0;
+    let isNear = false;
+    let maxScroll = 0;
+
+    const measure = () => {
+      const vh = window.innerHeight || 900;
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+    };
+
     const updateOnScroll = () => {
       rafId = 0;
       const rect = showcase.getBoundingClientRect();
       const vh = window.innerHeight || 900;
 
       const pPos = (vh * 0.94 - rect.top) / (vh * 0.62);
-      const remaining = Math.max(
-        0,
-        document.documentElement.scrollHeight - vh - window.scrollY
-      );
+      const remaining = Math.max(0, maxScroll - window.scrollY);
       const pBottom = remaining < 220 ? 1 - remaining / 220 : 0;
       const progress = Math.max(0, Math.min(1, Math.max(pPos, pBottom)));
 
@@ -73,14 +78,39 @@ export default function Footer() {
       }
     };
 
+    const onScroll = () => {
+      if (isNear) scheduleUpdate();
+    };
+
+    const onResize = () => {
+      measure();
+      if (isNear) scheduleUpdate();
+    };
+
+    measure();
     updateOnScroll();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isNear = Boolean(entries[0]?.isIntersecting);
+        if (isNear) scheduleUpdate();
+      },
+      { rootMargin: '200px 0px' }
+    );
+    io.observe(showcase);
+
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
+      io.disconnect();
+      ro.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 

@@ -23,51 +23,93 @@ export default function Navbar() {
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [activeId, setActiveId] = useState<string>('about');
-  const [progress, setProgress] = useState(0);
   const capsuleRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((l) => l.sectionId);
+    let rafId = 0;
+    let visibleRef = false;
+    let activeRef = 'about';
+    let revealThreshold = 400;
+    let maxScroll = 1;
+    let sectionOffsets: Array<{ id: string; top: number }> = [];
 
-    const onScroll = () => {
+    const measureLayout = () => {
       const aboutEl = document.getElementById('about');
-      const revealThreshold = aboutEl
+      revealThreshold = aboutEl
         ? Math.max(180, aboutEl.offsetTop - 180)
         : window.innerHeight * 0.65;
-      const shouldShow = window.scrollY >= revealThreshold;
-      setVisible(shouldShow);
-
-      if (!shouldShow) {
-        setExpanded(false);
-        return;
-      }
-
-      const maxScroll = Math.max(
+      maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      setProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
-
-      const probeY = window.innerHeight * 0.34;
-      let current = 'about';
+      sectionOffsets = [];
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= probeY) {
-          current = id;
+        if (el) {
+          sectionOffsets.push({
+            id,
+            top: el.getBoundingClientRect().top + window.scrollY,
+          });
         }
       }
-      setActiveId(current);
     };
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    window.addEventListener('hashchange', onScroll);
+    const updateOnScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const shouldShow = y >= revealThreshold;
+      if (shouldShow !== visibleRef) {
+        visibleRef = shouldShow;
+        setVisible(shouldShow);
+        if (!shouldShow) setExpanded(false);
+      }
+
+      if (!shouldShow) return;
+
+      if (progressBarRef.current) {
+        const p = Math.min(1, Math.max(0, y / maxScroll));
+        progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+
+      const probeDocY = y + window.innerHeight * 0.34;
+      let current = 'about';
+      for (let i = 0; i < sectionOffsets.length; i++) {
+        if (sectionOffsets[i].top <= probeDocY) {
+          current = sectionOffsets[i].id;
+        }
+      }
+      if (current !== activeRef) {
+        activeRef = current;
+        setActiveId(current);
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateOnScroll);
+    };
+
+    const onResize = () => {
+      measureLayout();
+      schedule();
+    };
+
+    measureLayout();
+    updateOnScroll();
+
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('hashchange', schedule);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      window.removeEventListener('hashchange', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('hashchange', schedule);
     };
   }, []);
 
@@ -337,8 +379,9 @@ export default function Navbar() {
           className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1.5px] bg-transparent"
         >
           <div
-            style={{ transform: `scaleX(${progress})` }}
-            className="h-full origin-left bg-[var(--accent)]/75 transition-transform duration-150 ease-out"
+            ref={progressBarRef}
+            style={{ transform: 'scaleX(0)' }}
+            className="h-full origin-left bg-[var(--accent)]/75 will-change-transform"
           />
         </div>
       </div>
